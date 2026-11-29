@@ -1,8 +1,35 @@
-/*TITULO 1 CABECERA*/
-.cabecera{
-background-color: #000000;
-padding-left: 5%;
-border-bottom: 1vh solid #f8c02c;
-box-shadow: 0 0.4vh 0.5vw rgba(0, 0, 0, 0.4);
+/* TITULO 1 CABECERA PUBLICA */
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .75rem 5%;
+    background-color: #000;
+    border-bottom: .25rem solid #f8c02c;
+}
+.cabecera .logo_cabecera img {
+    display: block;
+    width: min(14rem, 70vw);
+    height: auto;
+}
 
+/* TITULO 2 NAVEGACION ACCESO */
+.navegacion_acceso {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+.navegacion_acceso a {
+    padding: .6rem 1rem;
+    color: white;
+    border: 1px solid #e5ba31;
+    border-radius: .5rem;
+    font: 600 1rem/1.4 system-ui, sans-serif;
+    text-decoration: none;
+}
+.navegacion_acceso a:last-child {
+    color: #171717;
+    background: #e5ba31;
 }

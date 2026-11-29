@@ -16,6 +16,7 @@
 
 }
 .contenedor_contenindo_inicio{
+    box-sizing: border-box;
     width: 100%;
     min-height: 70vh;
     display: flex;

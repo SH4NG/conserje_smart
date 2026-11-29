@@ -52,3 +52,34 @@
     color: #e5ba31;
     font-weight: 700;
 }
+
+/* TITULO IMAGEN Y TEXTO DE QUIENES SOMOS */
+.imagen_contenido_quienes_somos {
+    display: block;
+    width: min(40%, 26rem);
+    height: auto;
+}
+
+.contenido_quienes_somos {
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 3rem);
+}
+
+@media (max-width: 48rem) {
+    .contenido_quienes_somos {
+        flex-direction: column;
+    }
+
+    .texto_contenido_quienes_somos {
+        width: 100%;
+    }
+
+    .texto_contenido_quienes_somos,
+    .texto_contenido_quienes_somos .parrafo_intro {
+        font-size: 1rem;
+    }
+
+    .imagen_contenido_quienes_somos {
+        width: min(100%, 18rem);
+    }
+}
