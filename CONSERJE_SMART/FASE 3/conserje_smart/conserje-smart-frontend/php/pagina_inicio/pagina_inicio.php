@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/inicio/consultas/consultas.css">
     <link rel="icon" type="image/png" href="/conserje_smart/conserje-smart-frontend/imagenes/favicon/icono_conserje_smart.png">
     <title> INICIO </title>
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/cabecera/cabecera.css">
 </head>
     <body>
         

@@ -35,7 +35,5 @@
         </div>
 
     </div>
-
-    <script><?php include __DIR__ . '/../../../js/pagina_inicio/pie_pagina/contactos_pie_pagina.js'; ?></script>
 </body>
 </html>

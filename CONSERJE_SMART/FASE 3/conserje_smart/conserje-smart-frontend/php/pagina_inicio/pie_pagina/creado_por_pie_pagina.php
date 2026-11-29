@@ -14,7 +14,5 @@
         Creado por Conserje Smart 2026 
     </div>
 
-    <script><?php include __DIR__ . '/../../../js/pagina_inicio/pie_pagina/creado_por_pie_pagina.js'; ?></script>
-
 </body>
 </html>
