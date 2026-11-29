@@ -11,6 +11,7 @@ function formatoRutAutorizacionesAdmin(valor) {
 
 // TITULO 3 CONSULTAR LAS SOLICITUDES Y SU HISTORIAL
 export function iniciarAutorizacionesAdmin() {
+    iniciarRecuperacionAdmin();
     iniciarInvitacionesYConserjesAdmin();
     const modal = prepararDialogoAdmin('dialogo_autorizaciones_admin');
     const formulario = document.getElementById('formulario_autorizaciones_admin');
@@ -228,4 +229,106 @@ function iniciarInvitacionesYConserjesAdmin() {
         if (detail === 'autorizaciones') { invitaciones.cargar(); cuentas.cargar(); }
     });
     document.addEventListener('admin:actualizado', ({ detail }) => { if (detail === 'autorizaciones') cuentas.cargar(); });
+}
+
+// TITULO 10 REVISAR LAS SOLICITUDES DE RECUPERACION DEL CONDOMINIO
+function iniciarRecuperacionAdmin() {
+    const panel = document.getElementById('solicitudes_recuperacion_admin');
+    const filas = panel.querySelector('[data-filas-recuperacion]');
+    const mensaje = panel.querySelector('[data-mensaje-recuperacion]');
+    const actualizar = panel.querySelector('[data-actualizar-recuperacion]');
+    const dialogo = panel.querySelector('[data-confirmar-recuperacion]');
+    const formulario = dialogo.querySelector('form');
+    const aprobarCampos = dialogo.querySelector('[data-aprobar-recuperacion]');
+    const errorDecision = dialogo.querySelector('[data-error-recuperacion]');
+    const confirmar = formulario.querySelector('[type="submit"]');
+    const codigo = panel.querySelector('#codigo_recuperacion_admin');
+    const resultadoCodigo = panel.querySelector('[data-resultado-recuperacion]');
+    let seleccion;
+
+    async function cargar() {
+        if (actualizar.disabled) return;
+        actualizar.disabled = true;
+        try {
+            const { datos } = await pedirAdmin('autorizaciones', 'solicitudes_recuperacion_admin.php');
+            filas.replaceChildren();
+            for (const cuenta of datos) {
+                const fila = document.createElement('tr');
+                const nombre = cuenta.nombre_usuario + ' ' + cuenta.apellido_usuario;
+                celdaAdmin(fila, nombre, cuenta.rol_usuario);
+                celdaAdmin(fila, cuenta.rut_usuario);
+                celdaAdmin(fila, fechaAdmin(cuenta.fecha));
+                const acciones = celdaAdmin(fila, '');
+                for (const decision of ['aprobar', 'rechazar']) {
+                    const boton = botonAdmin(decision === 'aprobar' ? 'Aprobar' : 'Rechazar', decision, cuenta.id_usuario, nombre);
+                    boton.addEventListener('click', () => {
+                        const aprobar = decision === 'aprobar';
+                        seleccion = { id: cuenta.id_usuario, decision, version: cuenta.version_solicitud };
+                        formulario.reset();
+                        aprobarCampos.hidden = !aprobar;
+                        formulario.elements.identidad.required = aprobar;
+                        formulario.elements.contrasena_admin.required = aprobar;
+                        dialogo.querySelector('[data-cuenta-recuperacion]').textContent = nombre + ' · ' + cuenta.rut_usuario;
+                        mensajeAdmin(errorDecision);
+                        dialogo.showModal();
+                    });
+                    acciones.append(boton);
+                }
+                filas.append(fila);
+            }
+            if (datos.length === 0) {
+                const fila = document.createElement('tr');
+                celdaAdmin(fila, 'No hay solicitudes pendientes.').colSpan = 4;
+                filas.append(fila);
+            }
+        } catch (error) {
+            mensajeAdmin(mensaje, error.message, 'error');
+        } finally {
+            actualizar.disabled = false;
+        }
+    }
+
+    formulario.addEventListener('submit', async evento => {
+        evento.preventDefault();
+        if (!seleccion || confirmar.disabled) return;
+        confirmar.disabled = true;
+        const datos = new FormData(formulario);
+        datos.set('id_usuario', seleccion.id);
+        datos.set('decision', seleccion.decision);
+        datos.set('version_solicitud', seleccion.version);
+        try {
+            const respuesta = await pedirAdmin('autorizaciones', 'solicitudes_recuperacion_admin.php', { datos });
+            dialogo.close();
+            if (panel.closest('[data-panel-admin]').hidden) return;
+            codigo.value = respuesta.datos.codigo || '';
+            resultadoCodigo.hidden = !codigo.value;
+            mensajeAdmin(mensaje, respuesta.mensaje, 'exito');
+            if (codigo.value) {
+                codigo.focus();
+                codigo.select();
+            }
+            await cargar();
+        } catch (error) {
+            mensajeAdmin(errorDecision, error.message, 'error');
+        } finally {
+            formulario.elements.contrasena_admin.value = '';
+            confirmar.disabled = false;
+        }
+    });
+    dialogo.querySelector('[data-cancelar-recuperacion]').addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('close', () => formulario.reset());
+    actualizar.addEventListener('click', () => {
+        mensajeAdmin(mensaje);
+        cargar();
+    });
+    document.addEventListener('admin:seccion', ({ detail }) => {
+        if (detail === 'autorizaciones') cargar();
+    });
+    document.querySelector('.navegacion_admin').addEventListener('click', evento => {
+        if (!evento.target.closest('[data-seccion-admin]')) return;
+        codigo.value = '';
+        resultadoCodigo.hidden = true;
+        mensajeAdmin(mensaje);
+    });
+    cargar();
 }
