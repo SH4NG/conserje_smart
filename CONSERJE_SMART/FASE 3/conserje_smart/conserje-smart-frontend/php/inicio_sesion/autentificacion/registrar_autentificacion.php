@@ -1,6 +1,5 @@
-<!-- TITULO REGISTRAR AUTENTIFICACION -->
+<!-- TITULO CREAR CUENTA -->
 <div class="registrar_autentificacion" id="registrar_autentificacion">
-    ¿Aún no tienes cuenta?
-    <!-- TITULO TEXTO REGISTRAR AUTENTIFICACION -->
-    <div><a class="texto_registrar_autentificacion" id="texto_registrar_autentificacion" href="registrarse/registrarse.php">Regístrate aquí</a></div>
+    <span>¿Aún no tienes cuenta?</span>
+    <a class="texto_registrar_autentificacion" id="texto_registrar_autentificacion" href="registrarse/registrarse.php">Regístrate aquí</a>
 </div>

@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/inicio_sesion/registrarse/registro/validacion_temporal.css?v=<?= filemtime(dirname(__DIR__, 3) . '/css/inicio_sesion/registrarse/registro/validacion_temporal.css'); ?>">
     <link rel="icon" type="image/png" href="/conserje_smart/conserje-smart-frontend/imagenes/favicon/icono_conserje_smart.png">
     
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/inicio_sesion/autentificacion/campo_contraseña_autentificacion.css?v=<?= filemtime(dirname(__DIR__, 3) . '/css/inicio_sesion/autentificacion/campo_contraseña_autentificacion.css'); ?>">
+    <script src="/conserje_smart/conserje-smart-frontend/js/inicio_sesion/inicio_sesion.js?v=<?= filemtime(dirname(__DIR__, 3) . '/js/inicio_sesion/inicio_sesion.js'); ?>" defer></script>
 </head>
 <body class="pagina_registrarse">
     
