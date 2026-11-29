@@ -1,82 +1,255 @@
-/*TITULO AUTENTIFICACION*/
-.autentificacion{
-    background: #ffffff;
-    border-radius: 0.85vw;
-    padding: 3.7vh 1.9vw;
-    width: 100%;
-    max-width: 30vw;
-    margin: 5.5vh auto;
-    box-shadow: 0 0.5vw 1.6vw rgba(0,0,0,0.2);
+/* TITULO 1 PAGINA DE INICIO DE SESION */
+.pagina_inicio_sesion {
+    --acceso-texto: #141414;
+    --acceso-secundario: #525252;
+    --acceso-oro: #e5ba31;
+    margin: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    font-family: 'Syne', sans-serif;
-    position: relative;
-    z-index: 1;
-    
+    background: #f6f6f6;
+    color: var(--acceso-texto);
+    font-family: 'Syne', system-ui, sans-serif;
 }
-/*CONTENEDOR LOGO AUTENTIFICACION*/
-.contenedor_logo_autentificacion{
-    margin-bottom: 1.1vh;
+.pagina_inicio_sesion .cabecera {
+    min-height: 4.9rem;
+    padding: .7rem clamp(1rem, 5vw, 4.5rem);
+    border-bottom: 2px solid var(--acceso-oro);
+    background: #000;
+    box-shadow: none;
+}
+.pagina_inicio_sesion .logo_cabecera img {
+    display: block;
+    width: clamp(8.5rem, 22vw, 13rem);
+    height: auto;
+}
+.pagina_inicio_sesion .volver_inicio_publico {
+    color: #fff;
+    border: 1px solid #5c5c5c;
+    border-radius: .4rem;
+    padding: .5rem .75rem;
+    font-size: .875rem;
+    text-decoration: none;
+}
+.pagina_inicio_sesion .volver_inicio_publico:hover { color: var(--acceso-oro); }
 
+/* TITULO 2 FOTO Y FORMULARIO DE ACCESO */
+.acceso_condominio {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1.17fr 1fr;
+    width: min(calc(100% - 3rem), 70rem);
+    margin: clamp(1.5rem, 4vw, 3.8rem) auto;
+    overflow: hidden;
+    border: 1px solid #dadada;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 .5rem 1.75rem #00000012;
+}
+.imagen_acceso {
+    min-width: 0;
+    min-height: 33rem;
+    background: #171717 url('../../../imagenes/inicio_sesion/inicio_sesion.png') 58% 46% / cover no-repeat;
+}
+.autentificacion {
+    box-sizing: border-box;
+    min-width: 0;
+    display: grid;
+    align-content: center;
+    padding: clamp(2rem, 4.5vw, 4.5rem);
+}
+.encabezado_autentificacion::before {
+    content: '';
+    display: block;
+    width: 2.6rem;
+    height: .25rem;
+    margin-bottom: 1.25rem;
+    border-radius: 1rem;
+    background: var(--acceso-oro);
+}
+.titulo_autentificacion {
+    margin: 0;
+    color: var(--acceso-texto);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.03;
+    letter-spacing: -.04em;
+}
+.encabezado_autentificacion p {
+    margin: .85rem 0 1.55rem;
+    color: var(--acceso-secundario);
+    line-height: 1.55;
 }
 
-/*CONTENEDOR TITULO AUTENTIFICACION*/
-.contenedor_titulo_autentificacion{
-    margin-bottom: 2.2vh;
-
-}
-
-/*CONTENEDOR CAMPO CORREO AUTENTIFICACION*/
-.contenedor_campo_correo_autentificacion{
-    width: 100%;
-
-}
-
-/*CONTENEDOR CAMPO CONTRASEÑA AUTENTIFICACION*/
-.contenedor_campo_contrasena_autentificacion{
-    width: 100%;
-
-}
-
-/*CONTENEDOR RECORDAR RECUPERAR AUTENTIFICACION*/
-.contenedor_recordar_recuperar_autentificacion{
-    width: 100%;
+/* TITULO 3 CAMPOS Y ENLACES DEL FORMULARIO */
+.formulario_acceso { display: grid; gap: 1rem; }
+.campo_acceso { display: grid; gap: .45rem; }
+.campo_acceso label { font-size: .9rem; font-weight: 700; }
+.entrada_acceso {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.85vh;
-    font-size: 0.75vw;
-    flex-direction: row;
-
+    gap: .65rem;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0 .65rem 0 .85rem;
+    border: 1px solid #c8c8c8;
+    border-radius: .7rem;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
 }
-
-/*CONTENEDOR RECORDAR AUTENTIFICACION*/
-.contenedor_recordar_autentificacion {
-    width: auto; /* ocupa solamente el espacio necesario */
-    height: auto; /* mantiene la altura de su contenido */
-    display: flex; /* permite organizar el contenido */
-    align-items: center; /* centra el contenido verticalmente */
+.entrada_acceso:focus-within {
+    border-color: #896a14;
+    box-shadow: 0 0 0 .2rem #e5ba3133;
 }
-
-/*CONTENEDOR RECUPERAR AUTENTIFICACION*/
-.contenedor_recuperar_autentificacion {
-    width: auto; /* ocupa solamente el espacio necesario */
-    height: auto; /* mantiene la altura de su contenido */
-    display: flex; /* permite organizar el contenido */
-    align-items: center; /* centra el contenido verticalmente */
-
-}
-
-/*CONTENEDOR BOTON INICIAR SESION AUTENTIFICACION*/
-.contenedor_boton_iniciar_sesion_autentificacion{
+.entrada_acceso img { flex: none; object-fit: contain; }
+.entrada_acceso input {
+    flex: 1;
     width: 100%;
-    margin-bottom: 1.5vh;
+    min-width: 0;
+    min-height: 3rem;
+    border: 0;
+    outline: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--acceso-texto);
+    font: inherit;
+}
+.entrada_acceso input::placeholder { color: #666; }
+.entrada_acceso .control_contrasena { align-items: center; }
+.entrada_acceso .boton_visibilidad_contrasena {
+    border-color: #d1d1d1;
+    color: var(--acceso-texto);
+    background: #f5f5f5;
+}
+.entrada_acceso .boton_visibilidad_contrasena:hover { background: #e9e9e9; }
+.ayuda_acceso { text-align: right; font-size: .9rem; }
+.ayuda_acceso a, .registrar_autentificacion a {
+    color: var(--acceso-texto);
+    text-decoration-color: #a68013;
+    font-weight: 650;
+    text-underline-offset: .2em;
+}
+.formulario_acceso :is(a, button):focus-visible,
+.autentificacion a:focus-visible {
+    outline: 2px solid #896a14;
+    outline-offset: 3px;
 }
 
-/*CONTENEDOR REGISTRAR AUTENTIFICACION*/
-.contenedor_registrar_autentificacion{
-    font-size: 0.75vw;
+/* TITULO 4 BOTON Y RESPUESTA DEL INICIO DE SESION */
+.boton_acceso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65rem;
+    min-height: 3.3rem;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: .75rem;
+    background: var(--acceso-oro);
+    color: #141414;
+    font: 750 1rem/1.3 system-ui, sans-serif;
+    cursor: pointer;
+    transition: background .18s, transform .18s, box-shadow .18s;
+}
+.boton_acceso:hover:enabled {
+    transform: translateY(-2px);
+    background: #ebc443;
+    box-shadow: 0 .25rem .75rem #0000001a;
+}
+.boton_acceso:active:enabled { transform: translateY(0); }
+.flecha_acceso { font-size: 1.35rem; transition: transform .18s; }
+.boton_acceso:hover:enabled .flecha_acceso { transform: translateX(4px); }
+.boton_acceso:disabled { cursor: progress; }
+.indicador_acceso, .boton_acceso:disabled .flecha_acceso { display: none; }
+.boton_acceso:disabled .indicador_acceso {
+    display: block;
+    width: .9rem;
+    height: .9rem;
+    border: 2px solid #14141440;
+    border-top-color: #141414;
+    border-radius: 50%;
+    animation: girar_acceso .75s linear infinite;
+}
+.mensaje_acceso {
+    margin: 0;
+    padding: .7rem .85rem;
+    border: 1px solid #dedede;
+    border-inline-start: .2rem solid var(--acceso-oro);
+    border-radius: .65rem;
+    background: #f6f6f6;
+    color: var(--acceso-texto);
+    font-size: .9rem;
+    line-height: 1.4;
+}
+.estado_acceso {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.registrar_autentificacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #dedede;
+    color: var(--acceso-secundario);
+    font-size: .9rem;
+}
 
+/* TITULO 5 ANIMACIONES DE ENTRADA */
+@keyframes entrar_acceso {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes girar_acceso { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+    .acceso_condominio { animation: entrar_acceso .28s ease-out both; }
+    .mensaje_acceso:not([hidden]) { animation: entrar_acceso .2s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .entrada_acceso, .boton_acceso, .flecha_acceso { transition: none; }
+    .boton_acceso:hover:enabled, .boton_acceso:hover:enabled .flecha_acceso { transform: none; }
+    .boton_acceso:disabled .indicador_acceso { animation: none; }
+}
+
+/* TITULO PIE DE PAGINA DEL ACCESO */
+.pagina_inicio_sesion .pie_pagina { padding-top: 1rem; }
+.pagina_inicio_sesion .parte_superior_pie_pagina {
+    width: min(calc(100% - 2rem), 74rem);
+    padding: .5rem 0 1rem;
+}
+.pagina_inicio_sesion .contenedor_contactos_pie_pagina { justify-content: center; }
+.pagina_inicio_sesion :is(.navegacion_pie_pagina, .contactos_pie_pagina) {
+    margin: 0;
+    gap: .55rem;
+    font-size: .95rem;
+}
+.pagina_inicio_sesion :is(.navegacion_pie_pagina, .contactos_pie_pagina) > div {
+    margin: 0;
+    padding: .35rem 0;
+    font-size: .85rem;
+}
+.pagina_inicio_sesion .contactos_pie_pagina img { width: 2.3rem; }
+.pagina_inicio_sesion .imagen_logo_pie_pagina { width: min(100%, 10rem); border: 0; }
+.pagina_inicio_sesion .creado_por_pie_pagina { font-size: .8rem; }
+
+/* TITULO 6 AJUSTAR LA VISTA EN PANTALLAS ESTRECHAS */
+@media (max-width: 48rem) {
+    .acceso_condominio {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(calc(100% - 1.5rem), 32rem);
+        border-radius: 1rem;
+    }
+    .imagen_acceso { min-height: clamp(7.5rem, 33vw, 11rem); background-position: 58% 39%; }
+    .autentificacion { padding: clamp(1rem, 5vw, 2rem); }
+    .pagina_inicio_sesion .parte_superior_pie_pagina {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    .pagina_inicio_sesion .parte_superior_pie_pagina > div { width: 100%; }
 }
