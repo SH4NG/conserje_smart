@@ -52,6 +52,8 @@ foreach (['inicio_admin.js', 'modulos/autorizaciones/backend_autorizaciones/api_
 
     <!-- TITULO IMPORTACIONES DEL INICIO ADMIN -->
     <script type="importmap"><?= json_encode(['imports' => $importaciones], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/inicio_sesion/autentificacion/campo_contraseña_autentificacion.css?v=<?= filemtime(dirname(__DIR__, 4) . '/css/inicio_sesion/autentificacion/campo_contraseña_autentificacion.css'); ?>">
+    <script src="/conserje_smart/conserje-smart-frontend/js/inicio_sesion/inicio_sesion.js?v=<?= filemtime(dirname(__DIR__, 4) . '/js/inicio_sesion/inicio_sesion.js'); ?>" defer></script>
 </head>
 <body class="modo_admin">
 

@@ -11,6 +11,39 @@
         <button class="boton_admin secundario_admin" type="button" id="actualizar_autorizaciones_admin">Actualizar</button>
     </div>
 
+    <!-- TITULO SOLICITUDES DE RECUPERACION ADMIN -->
+    <section class="invitacion_conserje_admin" id="solicitudes_recuperacion_admin" aria-labelledby="titulo_recuperacion_admin">
+        <h3 id="titulo_recuperacion_admin">Solicitudes de contraseña</h3>
+        <p class="nota_admin">Verifica la identidad de la persona por un medio de confianza antes de aprobar. Comparte el código en privado. Vence en 30 minutos.</p>
+        <button type="button" class="boton_admin secundario_admin" data-actualizar-recuperacion>Actualizar solicitudes</button>
+        <p class="mensaje_admin" data-mensaje-recuperacion role="status"></p>
+        <p data-resultado-recuperacion hidden><label for="codigo_recuperacion_admin">Código de un solo uso</label>
+            <input id="codigo_recuperacion_admin" type="text" readonly autocomplete="off" size="39"></p>
+        <div class="tabla_desplazable_admin">
+            <table class="tabla_admin">
+                <thead><tr><th scope="col">Cuenta</th><th scope="col">RUT</th><th scope="col">Fecha</th><th scope="col">Decisión</th></tr></thead>
+                <tbody data-filas-recuperacion></tbody>
+            </table>
+        </div>
+        <dialog class="dialogo_admin" data-confirmar-recuperacion aria-labelledby="titulo_confirmar_recuperacion">
+            <form>
+                <h4 id="titulo_confirmar_recuperacion">Confirmar decisión</h4>
+                <p data-cuenta-recuperacion></p>
+                <div data-aprobar-recuperacion>
+                    <p><label><input type="checkbox" name="identidad"> Verifiqué la identidad de la persona</label></p>
+                    <label class="campo_admin">Contraseña de administrador
+                        <input type="password" name="contrasena_admin" maxlength="72" autocomplete="current-password">
+                    </label>
+                </div>
+                <p class="mensaje_admin" data-error-recuperacion role="status"></p>
+                <div class="acciones_formulario_admin">
+                    <button type="button" class="boton_admin secundario_admin" data-cancelar-recuperacion>Cancelar</button>
+                    <button type="submit" class="boton_admin principal_admin">Confirmar</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
     <!-- TITULO INVITACION CONSERJE ADMIN -->
     <section class="invitacion_conserje_admin">
         <h3>Invitar un conserje</h3>
