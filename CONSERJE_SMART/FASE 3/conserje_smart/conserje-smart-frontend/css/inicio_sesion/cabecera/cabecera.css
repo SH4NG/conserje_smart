@@ -7,3 +7,17 @@
     border-bottom: 0.5vh solid #e5ba31;
     box-shadow: 0 0.4vh 0.5vw rgba(0, 0, 0, 0.4);
 }
+/* TITULO 2 VOLVER AL INICIO PUBLICO */
+.cabecera {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.volver_inicio_publico {
+    color: #ffd65b;
+    padding: .6rem;
+    font: 600 1rem/1.4 system-ui, sans-serif;
+}
