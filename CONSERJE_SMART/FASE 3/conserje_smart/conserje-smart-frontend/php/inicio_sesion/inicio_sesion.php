@@ -1,5 +1,10 @@
+<?php
+// TITULO 1 PREPARAR EL ACCESO DESDE EL BACKEND
+require_once dirname(__DIR__, 3) . '/conserje-smart-backend/php/inicio_sesion/autentificacion/seguridad/perfil_usuarios/acceso_usuario.php';
+abrirAccesoUsuario();
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

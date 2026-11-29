@@ -5,7 +5,3 @@
             Recordar Contraseña
         </div>
     </div>
-
-    <script>
-        <?php include __DIR__ . '/../../../js/inicio_sesion/autentificacion/recordar_autentificacion.js'; ?>
-    </script>

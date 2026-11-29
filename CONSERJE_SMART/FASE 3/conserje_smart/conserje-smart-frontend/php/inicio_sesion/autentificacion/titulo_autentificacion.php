@@ -4,7 +4,3 @@
         BIENVENIDO
 
     </div>
-
-    <script>
-        <?php include __DIR__ . '/../../../js/inicio_sesion/autentificacion/titulo_autentificacion.js'; ?>
-    </script>
