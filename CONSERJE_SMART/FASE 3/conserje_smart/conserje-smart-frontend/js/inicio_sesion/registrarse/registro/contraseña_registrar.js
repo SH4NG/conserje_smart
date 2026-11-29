@@ -33,10 +33,4 @@ entradaContraseñaRegistrar?.addEventListener('input', actualizarRequisitosContr
 entradaContraseñaRegistrar?.addEventListener('blur', () => {
     if (entradaContraseñaRegistrar.value) validarContraseñaRegistrar(false);
 });
-document.getElementById('mostrar_contraseña_registrar')?.addEventListener('click', evento => {
-    const visible = entradaContraseñaRegistrar.type === 'password';
-    entradaContraseñaRegistrar.type = visible ? 'text' : 'password';
-    evento.currentTarget.textContent = visible ? 'Ocultar' : 'Mostrar';
-    evento.currentTarget.setAttribute('aria-pressed', String(visible));
-});
 actualizarRequisitosContraseñaRegistrar();
