@@ -67,52 +67,23 @@ async function validarAutentificacion() {
             body: datos
         });
 
-        // comprueba si la respuesta del servidor tuvo un estado HTTP fallido
-        if (!respuesta.ok) {
-
-            // genera un error indicando el estado HTTP recibido
-            throw new Error(`Error en el servidor: HTTP ${respuesta.status}`);
-        }
-
-        // convierte la respuesta recibida del servidor a formato JSON
         const resultado = await respuesta.json();
-
-        // comprueba si el servidor respondio afirmativamente a la autenticacion
-        if (resultado.exito) {
-
-            // comprueba si el usuario tiene rol de administracion
-            if (resultado.rol === "admin") {
-
-                // redirige al inicio de administracion
-                window.location.href = "/conserje_smart/conserje-smart-frontend/php/programa/admin/inicio_admin/inicio_admin.php";
-
-                // detiene la ejecucion
+        if (respuesta.ok && resultado.exito) {
+            // TITULO ABRIR LA VISTA PUBLICADA PARA EL ROL AUTENTICADO
+            const generarCodigos = new URLSearchParams(location.search).get('respaldo') === '1';
+            const paneles = {
+                admin: 'admin/inicio_admin/inicio_admin.php',
+                conserje: 'conserje/inicio_conserje/inicio_conserje.php',
+                residente: 'residente/inicio_residente/inicio_residente.php'
+            };
+            const panel = Object.hasOwn(paneles, resultado.rol) ? paneles[resultado.rol] : null;
+            if (!panel) {
+                alert('Tu cuenta tiene un rol que requiere revisión del administrador.');
                 return;
             }
-
-            // comprueba si el usuario tiene rol de conserje
-            if (resultado.rol === "conserje") {
-
-                // redirige al inicio de conserje
-                window.location.href = "/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/inicio_conserje.php";
-
-                // detiene la ejecucion
-                return;
-            }
-
-            // comprueba si el usuario tiene rol de residente
-            if (resultado.rol === "residente") {
-
-                // redirige al inicio de residente
-                window.location.href = "/conserje_smart/conserje-smart-frontend/php/programa/residente/inicio_residente/inicio_residente.php";
-
-                // detiene la ejecucion
-                return;
-            }
-
-            // muestra un mensaje si el rol recibido no esta configurado
-            alert("El usuario fue autenticado, pero su rol no está configurado.");
-
+            location.assign(generarCodigos
+                ? 'recuperacion.php?modo=codigos'
+                : '/conserje_smart/conserje-smart-frontend/php/programa/' + panel);
         } else {
 
             // muestra el mensaje enviado por el PHP cuando la autenticacion falla
