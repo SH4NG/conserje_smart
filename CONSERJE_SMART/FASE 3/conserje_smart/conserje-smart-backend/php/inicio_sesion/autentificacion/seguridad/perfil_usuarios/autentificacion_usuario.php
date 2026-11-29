@@ -12,7 +12,7 @@ require_once dirname(__DIR__, 4) . '/base_datos/conexion_postgresql.php';
 // TITULO 2 VALIDAR CORREO Y CONTRASEÑA ENTRADA
 
     // obtiene el correo enviado por el formulario sin espacios vacios
-    $correo = isset($_POST['correo']) ? trim($_POST['correo']) : '';
+    $correo = is_string($_POST['correo'] ?? null) ? trim($_POST['correo']) : '';
     // conserva exactamente los caracteres ingresados en la contraseña
     $contraseñaRecibida = $_POST['contraseña'] ?? '';
     $contraseña = is_string($contraseñaRecibida) ? $contraseñaRecibida : '';
@@ -61,15 +61,13 @@ require_once dirname(__DIR__, 4) . '/base_datos/conexion_postgresql.php';
             if ($usuario['rol_usuario'] === 'conserje') {
                 try {
                     $solicitud = $pdo->prepare(
-                        'SELECT estado FROM solicitud_registro_conserje
-                         WHERE id_usuario_fk = ? AND id_condominio_fk = ?
+                        'SELECT estado, id_condominio_fk FROM solicitud_registro_conserje
+                         WHERE id_usuario_fk = ?
                          ORDER BY id_solicitud DESC LIMIT 1'
                     );
-                    $solicitud->execute([
-                        (int) $usuario['id_usuario'],
-                        (int) $usuario['id_condominio_fk']
-                    ]);
-                    $estadoSolicitud = $solicitud->fetchColumn();
+                    $solicitud->execute([(int) $usuario['id_usuario']]);
+                    $registro = $solicitud->fetch();
+                    $estadoSolicitud = $registro['estado'] ?? false;
                 } catch (Throwable $error) {
                     error_log('No se pudo comprobar la autorización de la cuenta de conserje: ' . $error->getMessage());
                     http_response_code(500);
@@ -80,7 +78,7 @@ require_once dirname(__DIR__, 4) . '/base_datos/conexion_postgresql.php';
                     exit;
                 }
 
-                if ($estadoSolicitud !== false && $estadoSolicitud !== 'aprobada') {
+                if ($registro && ($estadoSolicitud !== 'aprobada' || (int) $registro['id_condominio_fk'] !== (int) $usuario['id_condominio_fk'])) {
                     echo json_encode([
                         'exito' => false,
                         'mensaje' => $estadoSolicitud === 'pendiente'
@@ -104,9 +102,13 @@ require_once dirname(__DIR__, 4) . '/base_datos/conexion_postgresql.php';
                 $idUsuario = (int) $usuario['id_usuario'];
                 try {
                     $actualizarHash = $pdo->prepare(
-                        'UPDATE usuario SET contraseña = ? WHERE id_usuario = ?'
+                        'UPDATE usuario SET contraseña = ? WHERE id_usuario = ? AND contraseña = ?'
                     );
-                    $actualizarHash->execute([$hashActualizado, $idUsuario]);
+                    $actualizarHash->execute([$hashActualizado, $idUsuario, $usuario['contraseña']]);
+                    if ($actualizarHash->rowCount() !== 1) {
+                        echo json_encode(['exito' => false, 'mensaje' => 'Vuelve a iniciar sesión.']);
+                        exit;
+                    }
                 } catch (PDOException $error) {
                     error_log('No se pudo actualizar el hash de contraseña: ' . $error->getMessage());
                     echo json_encode([
