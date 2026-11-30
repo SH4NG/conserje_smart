@@ -131,12 +131,6 @@ $fechaActual = date('d/m/Y');
                                 </a>
                             </div>
 
-                        <!-- TITULO 12 CONTENEDOR CRONOGRAMA -->
-
-                            <!-- contenedor que recibe cronograma.php -->
-                            <div class="contenedor_cronograma" id="contenedor_cronograma">
-                            </div>
-
                     </div>
 
             </main>
