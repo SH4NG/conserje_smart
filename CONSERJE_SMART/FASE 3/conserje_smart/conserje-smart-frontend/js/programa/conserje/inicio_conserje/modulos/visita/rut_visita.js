@@ -34,18 +34,63 @@ export function formatearRut(valor) {
     return `${String(Number(rut.slice(0, -1))).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}-${rut.slice(-1)}`;
 }
 
-// TITULO 4 INICIALIZAR EL CAMPO RUT DE VISITA
+// TITULO 4 EDITAR EL RUT POR DIGITOS Y CONSERVAR EL CURSOR
 export function inicializarRutVisita() {
     const campo = document.getElementById('rut_visitante');
-    if (!campo) {
-        return;
+    if (!campo || campo.dataset.formatoRut) return;
+    campo.dataset.formatoRut = 'activo';
+
+    function mostrarEdicion(limpio, posicion) {
+        const cuerpo = limpio.slice(0, -1);
+        const formato = cuerpo ? cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + limpio.slice(-1) : limpio;
+        campo.value = formato;
+        let cursor = 0;
+        while (cursor < formato.length && posicion > 0) {
+            if (/[0-9K]/.test(formato[cursor])) posicion--;
+            cursor++;
+        }
+        campo.setSelectionRange(cursor, cursor);
     }
 
-    // TITULO 5 LIMPIAR EL ESTADO DE VALIDACION AL ESCRIBIR
-    campo.addEventListener('input', () => {
+    function editar(texto, borrado = '') {
+        const actual = limpiarRut(campo.value);
+        let inicio = limpiarRut(campo.value.slice(0, campo.selectionStart)).length;
+        let fin = limpiarRut(campo.value.slice(0, campo.selectionEnd)).length;
+        if (inicio === fin && borrado === 'deleteContentBackward') inicio = Math.max(0, inicio - 1);
+        if (inicio === fin && borrado === 'deleteContentForward') fin++;
+        const insertar = limpiarRut(texto);
+        const nuevo = actual.slice(0, inicio) + insertar + actual.slice(fin);
+        if (!/^\d{0,8}[\dK]?$/.test(nuevo)) return;
+        mostrarEdicion(nuevo, inicio + insertar.length);
+        campo.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    // TITULO 5 CONTROLAR ESCRITURA, BORRADO Y PEGADO
+    campo.addEventListener('beforeinput', evento => {
+        if (campo.readOnly || !evento.cancelable || evento.isComposing) return;
+        if (['deleteContentBackward', 'deleteContentForward'].includes(evento.inputType)) {
+            evento.preventDefault();
+            editar('', evento.inputType);
+        } else if (evento.inputType.startsWith('insert') && typeof evento.data === 'string') {
+            evento.preventDefault();
+            editar(evento.data);
+        }
+    });
+    campo.addEventListener('paste', evento => {
+        if (campo.readOnly || !evento.clipboardData) return;
+        evento.preventDefault();
+        editar(evento.clipboardData.getData('text/plain'));
+    });
+    campo.addEventListener('input', evento => {
+        // Algunos teclados móviles y el autocompletado entregan solo el evento input.
+        const limpio = limpiarRut(campo.value);
+        if (!evento.isComposing && !campo.readOnly && /^\d{0,8}[\dK]?$/.test(limpio)) {
+            mostrarEdicion(limpio, limpiarRut(campo.value.slice(0, campo.selectionStart)).length);
+        }
         campo.setCustomValidity('');
         campo.removeAttribute('aria-invalid');
     });
+
     // TITULO 6 VALIDAR Y FORMATEAR AL SALIR DEL CAMPO
     campo.addEventListener('blur', () => {
         const valido = !campo.value.trim() || validarRut(campo.value);

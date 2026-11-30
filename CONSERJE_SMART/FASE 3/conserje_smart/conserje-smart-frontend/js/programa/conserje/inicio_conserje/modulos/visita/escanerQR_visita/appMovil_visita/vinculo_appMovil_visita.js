@@ -143,7 +143,7 @@ export async function inicializarVinculoAppMovilVisita() {
     cerrar.addEventListener('click', async () => {
         if (ocupado) return;
         if (sesionCompleta) {
-            location.assign('/conserje_smart/conserje-smart-frontend/php/inicio_sesion/autentificacion/seguridad/perfil_usuarios/cerrar_sesion.php');
+            location.assign('/conserje_smart/conserje-smart-backend/php/inicio_sesion/autentificacion/seguridad/perfil_usuarios/cerrar_sesion.php');
             return;
         }
         ocupado = true;

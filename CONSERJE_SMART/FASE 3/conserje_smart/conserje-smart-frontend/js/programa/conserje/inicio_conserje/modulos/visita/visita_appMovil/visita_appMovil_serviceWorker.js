@@ -5,8 +5,8 @@ const paginaSinConexionVisita = rutaVistaVisita + 'visita_appMovil_sinConexion.p
 const recursosPublicosVisita = [
     paginaSinConexionVisita,
     '/conserje_smart/conserje-smart-frontend/css/programa/conserje/inicio_conserje/modulos/visita/visita_appMovil_sinConexion.css',
-    '/conserje_smart/conserje-smart-frontend/imagenes/programa/conserje/inicio_conserje/modulos/visita/visita_appMovil/icono_visita_192.png',
-    '/conserje_smart/conserje-smart-frontend/imagenes/programa/conserje/inicio_conserje/modulos/visita/visita_appMovil/icono_visita_512.png'
+    '/conserje_smart/conserje-smart-frontend/imagenes/programa/conserje/inicio_conserje/modulos/visita/escanerQR_visita/appMovil_visita/icono_visita_192.png',
+    '/conserje_smart/conserje-smart-frontend/imagenes/programa/conserje/inicio_conserje/modulos/visita/escanerQR_visita/appMovil_visita/icono_visita_512.png'
 ];
 
 // TITULO 2 PREPARAR LA PANTALLA SIN CONEXION AL INSTALAR

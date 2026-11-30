@@ -1,5 +1,5 @@
 // TITULO 1 IMPORTAR LAS CONSULTAS EXISTENTES DE VISITA
-import { listarVisitas, etiquetaDepartamento } from './modulos/visita/Backend_visita/listar_visita.js';
+import { listarVisitas, etiquetaDepartamento } from './modulos/visita/backend_visita/listar_visita.js';
 
 // TITULO 2 MOSTRAR LA FECHA DEL INGRESO EN EL HORARIO DE SANTIAGO
 export function fechaActividadInicio(valor, ahora = new Date()) {
