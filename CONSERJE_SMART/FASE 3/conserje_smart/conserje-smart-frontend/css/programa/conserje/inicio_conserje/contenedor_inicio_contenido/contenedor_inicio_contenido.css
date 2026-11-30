@@ -65,8 +65,7 @@
 
 /* TITULO 10 CONTENEDOR ACTIVIDADES CONTENIDO */
 .contenedor_actividades_contenido,
-.contenedor_acceso_rapido,
-.contenedor_cronograma {
+.contenedor_acceso_rapido {
     background: rgba(255, 255, 255, 0.94);
     border: 0.1vw solid rgba(225, 227, 230, 0.9);
     border-radius: 1vw;
@@ -86,6 +85,23 @@
     display: flex;
     flex-direction: column;
     gap: 2vh;
+}
+
+/* TITULO MARCA DE AGUA BAJO LOS ACCESOS RAPIDOS */
+@media (min-width: 769px) {
+    .contenedor_atajo_contenido::after {
+        content: '';
+        flex: 1 1 0;
+        align-self: center;
+        width: min(72%, 17rem);
+        min-height: 0;
+        max-height: 17rem;
+        margin-block: auto;
+        background: url('../../../../../imagenes/pagina_inicio/inicio/Logo_conserje_smart.png') center / contain no-repeat;
+        mix-blend-mode: multiply;
+        opacity: .76;
+        pointer-events: none;
+    }
 }
 
 /* TITULO 13 ENCABEZADO PANEL */
@@ -191,8 +207,7 @@ h2 {
 }
 
 /* TITULO 26 CONTENEDOR ACCESO RAPIDO */
-.contenedor_acceso_rapido,
-.contenedor_cronograma {
+.contenedor_acceso_rapido {
     width: 100%;
     padding: 2vh 1.2vw;
 }
@@ -205,8 +220,7 @@ h2 {
 }
 
 /* TITULO 28 CONTENEDOR ACCESO RAPIDO */
-.contenedor_acceso_rapido h2,
-.contenedor_cronograma h2 {
+.contenedor_acceso_rapido h2 {
     margin-bottom: 1vh;
 }
 
@@ -524,21 +538,6 @@ h2 {
     }
 }
 
-/* TITULO 66 CONTENEDOR CRONOGRAMA */
-.contenedor_cronograma p {
-    display: flex;
-    gap: 1vw;
-    margin: 1.5vh 0;
-    color: #4e545b;
-    font-size: 0.78vw;
-}
-
-/* TITULO 67 CONTENEDOR CRONOGRAMA */
-.contenedor_cronograma time {
-    color: #b78900;
-    font-weight: 700;
-}
-
 /* TITULO 68 ADAPTACION DE PANTALLA */
 @media (max-width: 768px) {
     .parte_inferior_contenido_inicio {
@@ -556,8 +555,7 @@ h2 {
     .actividad_item strong,
     .actividad_item p,
     .actividad_item time,
-    .contenedor_acceso_rapido a,
-    .contenedor_cronograma p {
+    .contenedor_acceso_rapido a {
         font-size: 1.5vw;
     }
 
