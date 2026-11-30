@@ -1,41 +1,51 @@
-//TITULO CONTACTOS PIE PAGINA
+(() => {
+    // TITULO 1 CONFIRMAR ENVIO DE CORREO
+    const enlaceCorreo = document.querySelector('.contactos_pie_pagina .btn_contactos1[href^="mailto:"]');
+    const dialogo = document.createElement('dialog');
 
-    //sin funcion
+    if (enlaceCorreo && typeof dialogo.showModal === 'function') {
+        dialogo.className = 'dialogo_correo_pie_pagina';
+        dialogo.setAttribute('aria-labelledby', 'titulo_correo_pie_pagina');
+        dialogo.setAttribute('aria-describedby', 'destinatario_correo_pie_pagina');
+        dialogo.innerHTML = `
+            <div class="cabecera_correo_pie_pagina">
+                <span class="icono_correo_pie_pagina" aria-hidden="true"></span>
+                <h2 id="titulo_correo_pie_pagina">¿Quieres enviarnos un correo?</h2>
+                <p id="destinatario_correo_pie_pagina"></p>
+            </div>
+            <div class="acciones_correo_pie_pagina">
+                <a class="accion_correo_pie_pagina accion_correo_principal"
+                   data-abrir-gmail target="_blank" rel="noopener noreferrer">Abrir Gmail</a>
+                <a class="accion_correo_pie_pagina" data-abrir-correo>Usar mi app de correo</a>
+            </div>
+            <form class="cancelar_correo_pie_pagina" method="dialog">
+                <button type="submit" autofocus>Cancelar</button>
+            </form>
+        `;
 
-//TITULO BOTON CORREO PIE PAGINA
+        const destinatario = enlaceCorreo.getAttribute('href').slice('mailto:'.length);
+        const gmail = new URL('https://mail.google.com/mail/');
+        gmail.search = new URLSearchParams({ view: 'cm', fs: '1', to: destinatario });
 
-    //boton 1: correo
-    const btn_contactos1 = document.getElementById("btn_contactos1"); // obtiene el boton mediante su id
-    if (btn_contactos1) { // verifica que el boton exista en la pagina
-        btn_contactos1.addEventListener("click", function (e) { // detecta cuando se hace click
-            e.preventDefault();
-            // Define el correo
-            const email = "alex.aravena@duocuc.cl";
-            // Opción A: Abrir la aplicación de correo (lo más común)
-            window.location.href = "mailto:" + email;
+        dialogo.querySelector('#destinatario_correo_pie_pagina').textContent = destinatario;
+        dialogo.querySelector('[data-abrir-gmail]').href = gmail.href;
+        dialogo.querySelector('[data-abrir-correo]').href = enlaceCorreo.href;
+        dialogo.addEventListener('click', (evento) => {
+            if (evento.target.closest('a[href]')) {
+                dialogo.close();
+            }
+        });
 
-            
+        document.body.append(dialogo);
+        enlaceCorreo.setAttribute('aria-haspopup', 'dialog');
+        enlaceCorreo.addEventListener('click', (evento) => {
+            dialogo.showModal();
+            evento.preventDefault();
         });
     }
-//TITULO BOTON TELEFONO PIE PAGINA
 
-    //boton 2: telefono
-    const btn_contactos2 = document.getElementById("btn_contactos2"); // obtiene el boton mediante su id
-    if (btn_contactos2) { // verifica que el boton exista en la pagina
-        btn_contactos2.addEventListener("click", function (e) { // detecta cuando se hace click
-            e.preventDefault();
-           // Redirige directamente al chat de WhatsApp
-            window.location.href = "https://wa.me/56920540915";
-        });
-    }
-
-//TITULO BOTON INSTAGRAM PIE PAGINA
-
-    //boton 3: instagram
-    const btn_contactos3 = document.getElementById("btn_contactos3"); // obtiene el boton mediante su id
-    if (btn_contactos3) { // verifica que el boton exista en la pagina
-        btn_contactos3.addEventListener("click", function (e) { // detecta cuando se hace click
-            e.preventDefault();
-            window.location.href = "https://www.instagram.com/el_chico_ale/";
-        });
-    }
+    // TITULO 2 ABRIR WHATSAPP EN INICIO DE SESION
+    document.querySelector('[data-whatsapp-contacto]')?.addEventListener('click', () => {
+        window.location.href = 'https://wa.me/56920540915';
+    });
+})();
