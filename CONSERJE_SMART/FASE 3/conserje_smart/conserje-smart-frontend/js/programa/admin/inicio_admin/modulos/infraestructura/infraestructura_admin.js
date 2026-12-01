@@ -1,6 +1,10 @@
 // TITULO 1 IMPORTAR LOS CONTROLES Y PETICIONES DE INFRAESTRUCTURA
 import { celdaAdmin, botonAdmin, mensajeAdmin, prepararDialogoAdmin, notificarAdmin } from '../autorizaciones/backend_autorizaciones/api_admin.js';
-import { listarInfraestructuraAdmin, guardarTorreAdmin, guardarDepartamentoAdmin, generarDepartamentosAdmin } from './backend_infraestructura/infraestructura_api_admin.js';
+import {
+    listarInfraestructuraAdmin, guardarTorreAdmin, guardarDepartamentoAdmin,
+    generarDepartamentosAdmin, listarEstructurasAdmin, guardarEstructuraAdmin,
+    cambiarEstadoEstructuraAdmin
+} from './backend_infraestructura/infraestructura_api_admin.js';
 
 // TITULO 2 INICIALIZAR LA ESTRUCTURA DEL CONDOMINIO
 export function iniciarInfraestructuraAdmin() {
@@ -212,5 +216,261 @@ export function iniciarInfraestructuraAdmin() {
     }
     formGeneracion.addEventListener('submit', evento => { evento.preventDefault(); generar('previsualizar'); });
     confirmar.addEventListener('click', () => generar('guardar'));
+
+    // TITULO 9 GESTIONAR LAS ESTRUCTURAS Y LOS RESIDENTES
+    const tipoEstructura = document.getElementById('titulo_estructuras_admin');
+    const filtrosEstructura = document.getElementById('filtros_estructuras_admin');
+    const filasEstructura = document.getElementById('filas_estructuras_admin');
+    const anteriorEstructura = document.getElementById('anterior_estructuras_admin');
+    const siguienteEstructura = document.getElementById('siguiente_estructuras_admin');
+    const modalEstructura = prepararDialogoAdmin('dialogo_estructura_admin');
+    const formularioEstructura = document.getElementById('formulario_estructura_admin');
+    const mensajeEstructura = document.getElementById('mensaje_estructuras_admin');
+    const tiposEstructura = {
+        estacionamientos: {
+            titulo: 'Estacionamientos', accion: 'Agregar estacionamiento',
+            campos: ['identificador', 'departamento', 'descripcion'],
+            etiqueta: 'Número de estacionamiento'
+        },
+        oficinas: {
+            titulo: 'Oficinas', accion: 'Agregar oficina',
+            campos: ['identificador', 'descripcion'], etiqueta: 'Nombre o identificación'
+        },
+        espacios_comunes: {
+            titulo: 'Espacios comunes', accion: 'Agregar espacio común',
+            campos: ['identificador', 'capacidad', 'descripcion'], etiqueta: 'Nombre del espacio'
+        },
+        residentes: {
+            titulo: 'Residentes', accion: 'Agregar residente',
+            campos: ['departamento', 'rut', 'tipo', 'nombre', 'apellido', 'telefono', 'correo'],
+            etiqueta: 'Nombre del residente'
+        }
+    };
+    let tipoSeleccionado = 'estacionamientos';
+    let paginaEstructura = 1;
+    let registrosEstructura = [];
+    let departamentosEstructura = [];
+    let solicitudEstructura;
+
+    function esActivoEstructura(registro) {
+        return registro.activo === true || registro.activo === 1 ||
+            registro.activo === '1' || registro.activo === 't' || registro.activo === 'true';
+    }
+
+    function nombreDepartamentoEstructura(registro) {
+        const torre = registro.torre_departamento ? 'Torre ' + registro.torre_departamento + ' · ' : '';
+        return torre + 'Depto. ' + registro.numero_departamento;
+    }
+
+    function presentarRegistroEstructura(fila, registro) {
+        const activo = esActivoEstructura(registro);
+        let detalle = registro.descripcion || '';
+        let identificacion = registro.identificador || '';
+        if (tipoSeleccionado === 'estacionamientos') {
+            detalle = nombreDepartamentoEstructura(registro);
+        } else if (tipoSeleccionado === 'espacios_comunes') {
+            detalle = [registro.capacidad ? registro.capacidad + ' personas' : '', registro.descripcion || ''].filter(Boolean).join(' · ');
+        } else if (tipoSeleccionado === 'residentes') {
+            identificacion = registro.nombre + ' ' + registro.apellido;
+            const tipos = {
+                propietario: 'Propietario',
+                arrendatario: 'Arrendatario · responsable',
+                conviviente: 'Conviviente'
+            };
+            detalle = [tipos[registro.tipo_residente] || 'Tipo pendiente', nombreDepartamentoEstructura(registro),
+                registro.telefono, registro.correo].filter(Boolean).join(' · ');
+        }
+        celdaAdmin(fila, identificacion, tipoSeleccionado === 'residentes' ? registro.rut : '');
+        celdaAdmin(fila, detalle);
+        celdaAdmin(fila, activo ? 'Activo' : 'Archivado');
+        const acciones = celdaAdmin(fila);
+        acciones.append(
+            botonAdmin('Editar', 'editar_estructura', registro.id, identificacion),
+            botonAdmin(activo ? 'Archivar' : 'Reactivar', 'estado_estructura', registro.id, identificacion)
+        );
+    }
+
+    function dibujarEstructuras(registros) {
+        filasEstructura.replaceChildren();
+        if (!registros.length) {
+            const fila = document.createElement('tr');
+            celdaAdmin(fila, 'No hay registros para este filtro.').colSpan = 4;
+            filasEstructura.append(fila);
+            return;
+        }
+        for (const registro of registros) {
+            const fila = document.createElement('tr');
+            presentarRegistroEstructura(fila, registro);
+            filasEstructura.append(fila);
+        }
+    }
+
+    function actualizarDepartamentosEstructura(select, seleccionado = '') {
+        select.replaceChildren(new Option('Selecciona un departamento', ''));
+        for (const departamento of departamentosEstructura) {
+            const torre = departamento.torre_departamento ? 'Torre ' + departamento.torre_departamento + ' · ' : '';
+            const piso = departamento.piso_departamento == null ? '' : ' · Piso ' + departamento.piso_departamento;
+            const opcion = new Option(torre + 'Depto. ' + departamento.numero_departamento + piso, departamento.id_departamento);
+            select.add(opcion);
+        }
+        select.value = String(seleccionado || '');
+    }
+
+    function configurarDialogoEstructura(tipo, registro = null) {
+        const config = tiposEstructura[tipo];
+        const obtenerCampo = nombre => formularioEstructura.elements.namedItem(nombre);
+        formularioEstructura.reset();
+        obtenerCampo('tipo').value = tipo;
+        obtenerCampo('id').value = registro?.id || '';
+        obtenerCampo('version').value = registro?.version || '';
+        document.getElementById('titulo_dialogo_estructura_admin').textContent =
+            registro ? 'Editar ' + config.titulo.toLowerCase() : config.accion;
+        document.getElementById('nota_dialogo_estructura_admin').textContent =
+            tipo === 'residentes'
+                ? 'Se crea una ficha sin cuenta de acceso. Un departamento puede tener varios propietarios y convivientes, pero solo un arrendatario activo.'
+                : 'Los registros archivados se conservan y pueden reactivarse.';
+        document.getElementById('etiqueta_identificador_estructura_admin').textContent = config.etiqueta;
+        for (const grupo of formularioEstructura.querySelectorAll('[data-campo-estructura]')) {
+            const campo = grupo.dataset.campoEstructura;
+            const mostrar = config.campos.includes(campo);
+            grupo.hidden = !mostrar;
+            const control = grupo.querySelector('input, select, textarea');
+            if (control) control.required = mostrar && ['identificador', 'departamento', 'rut', 'tipo', 'nombre', 'apellido'].includes(campo);
+        }
+        if (config.campos.includes('departamento')) {
+            actualizarDepartamentosEstructura(obtenerCampo('id_departamento'), registro?.id_departamento_fk);
+        }
+        for (const [nombreCampo, propiedad] of [
+            ['identificador', 'identificador'], ['descripcion', 'descripcion'], ['capacidad', 'capacidad'],
+            ['rut', 'rut'], ['tipo_residente', 'tipo_residente'], ['nombre', 'nombre'], ['apellido', 'apellido'],
+            ['telefono', 'telefono'], ['correo', 'correo']
+        ]) {
+            const control = obtenerCampo(nombreCampo);
+            if (control) control.value = registro?.[propiedad] ?? '';
+        }
+        mensajeAdmin(document.getElementById('mensaje_dialogo_estructura_admin'));
+        modalEstructura.dialogo.showModal();
+    }
+
+    async function cargarEstructuras() {
+        solicitudEstructura?.abort();
+        const actual = new AbortController();
+        solicitudEstructura = actual;
+        registrosEstructura = [];
+        filasEstructura.replaceChildren();
+        const cargando = document.createElement('tr');
+        celdaAdmin(cargando, 'Cargando registros...').colSpan = 4;
+        filasEstructura.append(cargando);
+        anteriorEstructura.disabled = siguienteEstructura.disabled = true;
+        filasEstructura.setAttribute('aria-busy', 'true');
+        mensajeAdmin(mensajeEstructura, 'Consultando ' + tiposEstructura[tipoSeleccionado].titulo.toLowerCase() + '...');
+        try {
+            const resultado = await listarEstructurasAdmin(tipoSeleccionado, {
+                ...Object.fromEntries(new FormData(filtrosEstructura)), pagina: paginaEstructura
+            }, actual.signal);
+            if (actual.signal.aborted) return;
+            const registros = resultado.datos.registros;
+            if (!Array.isArray(registros)) throw new Error('El listado recibido no tiene el formato esperado.');
+            if (!registros.length && paginaEstructura > 1) {
+                paginaEstructura--;
+                return cargarEstructuras();
+            }
+            registrosEstructura = registros;
+            departamentosEstructura = resultado.datos.departamentos;
+            dibujarEstructuras(registrosEstructura);
+            document.getElementById('pagina_estructuras_admin').textContent =
+                'Página ' + paginaEstructura + ' · ' + resultado.total + ' registros';
+            anteriorEstructura.disabled = paginaEstructura === 1;
+            siguienteEstructura.disabled = !resultado.hay_mas;
+            mensajeAdmin(mensajeEstructura);
+        } catch (error) {
+            if (error.name !== 'AbortError') mensajeAdmin(mensajeEstructura, error.message, 'error');
+        } finally {
+            if (solicitudEstructura === actual) filasEstructura.removeAttribute('aria-busy');
+        }
+    }
+
+    function seleccionarTipoEstructura(tipo) {
+        tipoSeleccionado = tipo;
+        paginaEstructura = 1;
+        tipoEstructura.textContent = tiposEstructura[tipo].titulo;
+        document.getElementById('nuevo_registro_estructura_admin').textContent = tiposEstructura[tipo].accion;
+        document.querySelectorAll('[data-tipo-estructura]').forEach(boton => {
+            boton.setAttribute('aria-pressed', String(boton.dataset.tipoEstructura === tipo));
+        });
+        cargarEstructuras();
+    }
+
+    document.querySelectorAll('[data-tipo-estructura]').forEach(boton => {
+        boton.addEventListener('click', () => seleccionarTipoEstructura(boton.dataset.tipoEstructura));
+    });
+    document.getElementById('nuevo_registro_estructura_admin').addEventListener('click', () => {
+        configurarDialogoEstructura(tipoSeleccionado);
+    });
+    filtrosEstructura.addEventListener('submit', evento => {
+        evento.preventDefault();
+        paginaEstructura = 1;
+        cargarEstructuras();
+    });
+    filtrosEstructura.elements.estado.addEventListener('change', () => {
+        paginaEstructura = 1;
+        cargarEstructuras();
+    });
+    anteriorEstructura.addEventListener('click', () => {
+        if (paginaEstructura > 1) { paginaEstructura--; cargarEstructuras(); }
+    });
+    siguienteEstructura.addEventListener('click', () => {
+        paginaEstructura++;
+        cargarEstructuras();
+    });
+    document.getElementById('actualizar_infraestructura_admin').addEventListener('click', cargarEstructuras);
+    filasEstructura.addEventListener('click', async evento => {
+        const boton = evento.target.closest('button[data-accion]');
+        if (!boton) return;
+        const registro = registrosEstructura.find(item => String(item.id) === boton.dataset.id);
+        if (!registro) return;
+        if (boton.dataset.accion === 'editar_estructura') {
+            configurarDialogoEstructura(tipoSeleccionado, registro);
+            return;
+        }
+        const activo = !esActivoEstructura(registro);
+        if (!activo && !window.confirm('Se archivará el registro sin borrar su información. ¿Continuar?')) return;
+        boton.disabled = true;
+        const datos = new FormData();
+        datos.set('tipo', tipoSeleccionado);
+        datos.set('id', registro.id);
+        datos.set('version', registro.version);
+        datos.set('activo', String(activo));
+        try {
+            const resultado = await cambiarEstadoEstructuraAdmin(datos);
+            await cargarEstructuras();
+            mensajeAdmin(mensajeEstructura, resultado.mensaje, 'exito');
+            notificarAdmin('infraestructura');
+        } catch (error) {
+            mensajeAdmin(mensajeEstructura, error.message, 'error');
+            boton.disabled = false;
+        }
+    });
+    formularioEstructura.addEventListener('submit', async evento => {
+        evento.preventDefault();
+        if (modalEstructura.ocupado || !formularioEstructura.reportValidity()) return;
+        const datos = new FormData(formularioEstructura);
+        datos.set('accion', 'guardar');
+        modalEstructura.bloquear(true);
+        const estado = document.getElementById('mensaje_dialogo_estructura_admin');
+        mensajeAdmin(estado, 'Guardando...');
+        try {
+            const resultado = await guardarEstructuraAdmin(datos);
+            modalEstructura.dialogo.close();
+            await cargarEstructuras();
+            mensajeAdmin(mensajeEstructura, resultado.mensaje, 'exito');
+            notificarAdmin('infraestructura');
+        } catch (error) {
+            mensajeAdmin(estado, error.message, 'error');
+        } finally {
+            modalEstructura.bloquear(false);
+        }
+    });
+    cargarEstructuras();
     cargar();
 }

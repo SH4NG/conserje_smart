@@ -20,3 +20,17 @@ export function generarDepartamentosAdmin(datos, accion, firma = '') {
     if (firma) datos.set('firma_previa', firma);
     return pedirAdmin('infraestructura', 'generar_departamentos_admin.php', { datos });
 }
+
+// TITULO 5 GESTIONAR ESTACIONAMIENTOS, OFICINAS, ESPACIOS Y RESIDENTES
+export function listarEstructurasAdmin(tipo, parametros, signal) {
+    return pedirAdmin('infraestructura', 'gestionar_estructuras_admin.php', {
+        parametros: { tipo, ...parametros }, signal
+    });
+}
+export function guardarEstructuraAdmin(datos) {
+    return pedirAdmin('infraestructura', 'gestionar_estructuras_admin.php', { datos });
+}
+export function cambiarEstadoEstructuraAdmin(datos) {
+    datos.set('accion', 'estado');
+    return pedirAdmin('infraestructura', 'gestionar_estructuras_admin.php', { datos });
+}
