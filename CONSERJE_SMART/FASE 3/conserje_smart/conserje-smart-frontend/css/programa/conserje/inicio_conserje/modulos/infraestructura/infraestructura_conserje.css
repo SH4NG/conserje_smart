@@ -1,0 +1,279 @@
+/* TITULO 1 CONTENEDOR DE CONTENIDO */
+.contenido_infraestructura_conserje {
+    flex-direction: column;
+    gap: 2vh;
+    min-width: 0;
+}
+
+/* TITULO 2 ENCABEZADO DE LA VISTA */
+.encabezado_infraestructura_conserje {
+    padding: 2vh 2vw;
+    border: 0.1vw solid rgba(229, 186, 49, 0.45);
+    border-radius: 1vw;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0.8vh 1.2vw rgba(26, 26, 26, 0.08);
+}
+
+/* TITULO 3 ETIQUETA DE SECCION */
+.etiqueta_infraestructura_conserje {
+    color: #b78900;
+    font-size: 0.8vw;
+    font-weight: 700;
+    letter-spacing: 0.08vw;
+    text-transform: uppercase;
+}
+
+/* TITULO 4 TITULO PRINCIPAL */
+.encabezado_infraestructura_conserje h1 {
+    margin: 0.8vh 0;
+    color: #1a1a1a;
+    font-size: 2vw;
+}
+
+/* TITULO 5 DESCRIPCION DEL ENCABEZADO */
+.encabezado_infraestructura_conserje p {
+    margin: 0;
+    color: #5f6368;
+    font-size: 0.95vw;
+}
+
+/* TITULO 6 FORMULARIO DE BUSQUEDA */
+.busqueda_infraestructura_conserje {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    padding: 1.5vh 1.5vw;
+    border: 0.1vw solid #e1e3e6;
+    border-radius: 1vw;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+/* TITULO 7 ETIQUETA DE BUSQUEDA */
+.busqueda_infraestructura_conserje label {
+    color: #1a1a1a;
+    font-size: 0.9vw;
+    font-weight: 700;
+}
+
+/* TITULO 8 CONTROLES DE BUSQUEDA */
+.controles_busqueda_infraestructura_conserje {
+    display: flex;
+    gap: 0.8vw;
+}
+
+/* TITULO 9 CAMPO DE BUSQUEDA */
+.controles_busqueda_infraestructura_conserje input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1vh 1vw;
+    border: 0.1vw solid #c9cdd2;
+    border-radius: 0.6vw;
+    color: #1a1a1a;
+    font: inherit;
+}
+
+/* TITULO 10 BOTONES DE INFRAESTRUCTURA */
+.boton_infraestructura_conserje {
+    padding: 1vh 1.2vw;
+    border: 0.1vw solid #e5ba31;
+    border-radius: 0.6vw;
+    background: #e5ba31;
+    color: #1a1a1a;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* TITULO 11 BOTON SECUNDARIO */
+.boton_secundario_infraestructura_conserje {
+    border-color: #1a1a1a;
+    background: #ffffff;
+}
+
+/* TITULO 12 ESTADO DE CONSULTA */
+.estado_infraestructura_conserje {
+    margin: 0;
+    color: #5f6368;
+    font-size: 0.9vw;
+}
+
+/* TITULO 13 ESTADO DE ERROR */
+.error_infraestructura_conserje {
+    color: #a12622;
+}
+
+/* TITULO 14 LISTA DE RESULTADOS */
+.lista_infraestructura_conserje {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    gap: 1.5vh 1vw;
+}
+
+/* TITULO 15 TARJETA DE RESULTADO */
+.tarjeta_infraestructura_conserje {
+    min-width: 0;
+    padding: 1.8vh 1.4vw;
+    border: 0.1vw solid rgba(225, 227, 230, 0.9);
+    border-radius: 0.9vw;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 0.7vh 1vw rgba(26, 26, 26, 0.08);
+}
+
+/* TITULO 16 TITULO DE TARJETA */
+.tarjeta_infraestructura_conserje h2 {
+    margin: 0 0 1vh;
+    color: #1a1a1a;
+    font-size: 1.15vw;
+}
+
+/* TITULO 17 SUBTITULO DE RESIDENTES */
+.tarjeta_infraestructura_conserje h3 {
+    margin: 1.5vh 0 0.8vh;
+    color: #1a1a1a;
+    font-size: 0.95vw;
+}
+
+/* TITULO 18 DETALLE DE TARJETA */
+.detalle_tarjeta_infraestructura_conserje {
+    margin: 0.7vh 0 0;
+    color: #5f6368;
+    font-size: 0.85vw;
+    overflow-wrap: anywhere;
+}
+
+/* TITULO 19 LISTA DE RESIDENTES */
+.lista_residentes_conserje {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* TITULO 20 ELEMENTO DE RESIDENTE */
+.lista_residentes_conserje li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8vw;
+    color: #343a40;
+    font-size: 0.82vw;
+}
+
+/* TITULO 21 ROL DE RESIDENTE */
+.rol_residente_conserje {
+    flex: 0 0 auto;
+    padding: 0.3vh 0.6vw;
+    border-radius: 1vw;
+    background: #fff0b5;
+    color: #745a00;
+    font-size: 0.72vw;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* TITULO 22 IMAGEN DE ESTACIONAMIENTO */
+.figura_estacionamiento_conserje {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vh;
+    padding: 1.2vh 0;
+    text-align: center;
+}
+
+/* TITULO 23 ICONO DE AUTOMOVIL */
+.icono_automovil_conserje {
+    width: 5vw;
+    height: 5vh;
+    color: #b78900;
+}
+
+/* TITULO 24 UBICACION DEL ESTACIONAMIENTO */
+.ubicacion_estacionamiento_conserje {
+    margin: 0;
+    color: #5f6368;
+    font-size: 0.85vw;
+}
+
+/* TITULO 25 PAGINACION */
+.paginacion_infraestructura_conserje {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+    color: #1a1a1a;
+    font-size: 0.85vw;
+}
+
+/* TITULO 26 ESTADO DE BOTONES DESHABILITADOS */
+.boton_infraestructura_conserje:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* TITULO 27 RESOLUCION GRANDE */
+@media (min-width: 1441px) {
+    .lista_infraestructura_conserje {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* TITULO 28 RESOLUCION 1440 */
+@media (max-width: 1440px) {
+    .lista_infraestructura_conserje {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TITULO 29 RESOLUCION 1200 */
+@media (max-width: 1200px) {
+    .etiqueta_infraestructura_conserje,
+    .busqueda_infraestructura_conserje label,
+    .estado_infraestructura_conserje {
+        font-size: 1.2vw;
+    }
+}
+
+/* TITULO 30 RESOLUCION 992 */
+@media (max-width: 992px) {
+    .encabezado_infraestructura_conserje h1 {
+        font-size: 2.8vw;
+    }
+}
+
+/* TITULO 31 RESOLUCION 768 */
+@media (max-width: 768px) {
+    .lista_infraestructura_conserje {
+        grid-template-columns: 1fr;
+    }
+    .encabezado_infraestructura_conserje h1,
+    .tarjeta_infraestructura_conserje h2 {
+        font-size: 4vw;
+    }
+}
+
+/* TITULO 32 RESOLUCION 414 */
+@media (max-width: 414px) {
+    .controles_busqueda_infraestructura_conserje {
+        flex-wrap: wrap;
+    }
+    .controles_busqueda_infraestructura_conserje input {
+        flex-basis: 100%;
+    }
+}
+
+/* TITULO 33 RESOLUCION 390 */
+@media (max-width: 390px) {
+    .tarjeta_infraestructura_conserje {
+        padding: 1.5vh 3vw;
+    }
+}
+
+/* TITULO 34 RESOLUCION 360 */
+@media (max-width: 360px) {
+    .paginacion_infraestructura_conserje {
+        gap: 2vw;
+    }
+}
