@@ -53,3 +53,28 @@
 .dialogo_generacion_admin .acciones_formulario_admin {
     flex-wrap: wrap;
 }
+
+/* TITULO 5 GESTION DE ESTRUCTURAS Y RESIDENTES */
+.gestion_estructuras_admin {
+    margin-top: 4vh;
+    padding-top: 3vh;
+    border-top: 0.08vw solid #e3e7ec;
+}
+.pestanas_estructuras_admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1vw;
+    margin: 2vh 0;
+}
+.pestanas_estructuras_admin button[aria-pressed="true"] {
+    border-color: var(--amarillo-admin);
+    background: #fff7dc;
+    color: #765a0b;
+}
+#formulario_estructura_admin [data-campo-estructura][hidden] {
+    display: none;
+}
+#formulario_estructura_admin textarea {
+    width: 100%;
+    max-width: 100%;
+}
