@@ -102,7 +102,7 @@ foreach (['inicio_admin.js', 'modulos/autorizaciones/backend_autorizaciones/api_
                 $accesos = [
                     'bitacora' => ['Bitácora', 'Revisa y edita las novedades del turno.', 'Novedades registradas', 'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M13 7a3 3 0 0 1 3-3h5v15h-5a4 4 0 0 0-3 2'],
                     'paqueteria' => ['Paquetería', 'Consulta las entregas y los retiros.', 'Paquetes pendientes', 'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10 M7 5l9 4'],
-                    'infraestructura' => ['Infraestructura', 'Configura torres, pisos y numeración.', 'Departamentos registrados', 'M3 21h18 M5 21V3h14v18 M9 7h1 M14 7h1 M9 11h1 M14 11h1 M10 21v-5h4v5'],
+                    'infraestructura' => ['Infraestructura', 'Administra departamentos, espacios y residentes.', 'Departamentos registrados', 'M3 21h18 M5 21V3h14v18 M9 7h1 M14 7h1 M9 11h1 M14 11h1 M10 21v-5h4v5'],
                     'visita' => ['Visitas', 'Consulta ingresos, destinos y salidas.', 'Visitas en el condominio', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 8h5 M20 5l3 3-3 3']
                 ];
                 foreach ($accesos as $clave => [$titulo, $descripcion, $indicador, $dibujo]): ?>

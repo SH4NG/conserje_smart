@@ -1,11 +1,11 @@
 <!-- TITULO SECCION INFRAESTRUCTURA ADMIN -->
-<section class="seccion_infraestructura_admin tarjeta_admin" data-panel-admin="infraestructura" <?= $seccion !== 'infraestructura' ? 'hidden' : ''; ?>>
+<section class="seccion_infraestructura_admin tarjeta_admin" data-panel-admin="infraestructura" <?= ($seccion ?? '') !== 'infraestructura' ? 'hidden' : ''; ?>>
     <!-- TITULO ENCABEZADO SECCION ADMIN -->
     <div class="encabezado_seccion_admin">
         <div class="titulos_seccion_admin">
             <span class="etiqueta_admin">Configuración del condominio</span>
-            <h2 id="titulo_infraestructura_admin">Torres y departamentos</h2>
-            <p>Define los pisos y la numeración que utilizarán los conserjes.</p>
+            <h2 id="titulo_infraestructura_admin">Infraestructura del condominio</h2>
+            <p>Administra torres, departamentos, estacionamientos, oficinas, espacios comunes y residentes.</p>
         </div>
         <button type="button" class="boton_admin secundario_admin" id="actualizar_infraestructura_admin">Actualizar</button>
     </div>
@@ -47,7 +47,105 @@
         <span id="pagina_infraestructura_admin">Página 1</span>
         <button type="button" class="boton_admin secundario_admin" id="siguiente_infraestructura_admin" disabled>Siguiente</button>
     </nav>
+    <!-- TITULO GESTION DE ESTRUCTURAS Y RESIDENTES -->
+    <section class="gestion_estructuras_admin" aria-labelledby="titulo_estructuras_admin">
+        <div class="encabezado_seccion_admin">
+            <div class="titulos_seccion_admin">
+                <span class="etiqueta_admin">Administración de espacios</span>
+                <h3 id="titulo_estructuras_admin">Estacionamientos</h3>
+                <p>Administra estacionamientos, oficinas, espacios comunes y residentes de tu condominio.</p>
+            </div>
+            <button type="button" class="boton_admin principal_admin" id="nuevo_registro_estructura_admin">Agregar</button>
+        </div>
+        <nav class="pestanas_estructuras_admin" aria-label="Tipos de estructura">
+            <button type="button" class="boton_admin secundario_admin" data-tipo-estructura="estacionamientos" aria-pressed="true">Estacionamientos</button>
+            <button type="button" class="boton_admin secundario_admin" data-tipo-estructura="oficinas" aria-pressed="false">Oficinas</button>
+            <button type="button" class="boton_admin secundario_admin" data-tipo-estructura="espacios_comunes" aria-pressed="false">Espacios comunes</button>
+            <button type="button" class="boton_admin secundario_admin" data-tipo-estructura="residentes" aria-pressed="false">Residentes</button>
+        </nav>
+        <form class="filtros_admin" id="filtros_estructuras_admin">
+            <label class="campo_admin">
+                <span>Buscar</span>
+                <input type="search" name="buscar" maxlength="100" placeholder="Identificación, residente o departamento">
+            </label>
+            <label class="campo_admin">
+                <span>Estado</span>
+                <select name="estado">
+                    <option value="activos">Activos</option>
+                    <option value="inactivos">Archivados</option>
+                    <option value="todos">Todos</option>
+                </select>
+            </label>
+            <button class="boton_admin secundario_admin" type="submit">Buscar</button>
+        </form>
+        <p class="mensaje_admin" id="mensaje_estructuras_admin" role="status" aria-live="polite"></p>
+        <div class="tabla_desplazable_admin" role="region" aria-label="Estructuras del condominio" tabindex="0">
+            <table class="tabla_admin">
+                <thead><tr><th scope="col">Identificación</th><th scope="col">Departamento / Detalle</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+                <tbody id="filas_estructuras_admin"><tr><td colspan="4">Cargando registros...</td></tr></tbody>
+            </table>
+        </div>
+        <nav class="paginacion_admin" aria-label="Páginas de estructuras">
+            <button type="button" class="boton_admin secundario_admin" id="anterior_estructuras_admin" disabled>Anterior</button>
+            <span id="pagina_estructuras_admin">Página 1</span>
+            <button type="button" class="boton_admin secundario_admin" id="siguiente_estructuras_admin" disabled>Siguiente</button>
+        </nav>
+        <p class="nota_admin">Eliminar archiva el registro y conserva el historial; puedes reactivarlo desde el filtro de archivados.</p>
+    </section>
 </section>
+<!-- TITULO DIALOGO ESTRUCTURAS Y RESIDENTES -->
+<dialog class="dialogo_admin" id="dialogo_estructura_admin" aria-labelledby="titulo_dialogo_estructura_admin">
+    <form class="formulario_admin" id="formulario_estructura_admin">
+        <h2 id="titulo_dialogo_estructura_admin">Agregar registro</h2>
+        <p class="nota_admin" id="nota_dialogo_estructura_admin"></p>
+        <input type="hidden" name="id">
+        <input type="hidden" name="version">
+        <input type="hidden" name="tipo">
+        <div data-campo-estructura="identificador">
+            <label class="campo_admin"><span id="etiqueta_identificador_estructura_admin">Identificación</span><input name="identificador" maxlength="100" required></label>
+        </div>
+        <div data-campo-estructura="departamento">
+            <label class="campo_admin"><span>Departamento</span><select name="id_departamento" id="departamento_estructura_admin" required></select></label>
+        </div>
+        <div data-campo-estructura="descripcion">
+            <label class="campo_admin"><span>Descripción opcional</span><textarea name="descripcion" maxlength="500" rows="3"></textarea></label>
+        </div>
+        <div data-campo-estructura="capacidad">
+            <label class="campo_admin"><span>Capacidad (opcional)</span><input name="capacidad" type="number" min="1" max="100000"></label>
+        </div>
+        <div data-campo-estructura="rut">
+            <label class="campo_admin"><span>RUT</span><input name="rut" maxlength="20" autocomplete="off" required></label>
+        </div>
+        <div data-campo-estructura="tipo">
+            <label class="campo_admin">
+                <span>Relación con el departamento</span>
+                <select name="tipo_residente" required>
+                    <option value="">Selecciona un tipo</option>
+                    <option value="propietario">Propietario</option>
+                    <option value="arrendatario">Arrendatario (responsable del departamento)</option>
+                    <option value="conviviente">Conviviente</option>
+                </select>
+            </label>
+        </div>
+        <div data-campo-estructura="nombre">
+            <label class="campo_admin"><span>Nombre</span><input name="nombre" maxlength="100" autocomplete="given-name" required></label>
+        </div>
+        <div data-campo-estructura="apellido">
+            <label class="campo_admin"><span>Apellido</span><input name="apellido" maxlength="100" autocomplete="family-name" required></label>
+        </div>
+        <div data-campo-estructura="telefono">
+            <label class="campo_admin"><span>Teléfono opcional</span><input name="telefono" maxlength="32" autocomplete="tel"></label>
+        </div>
+        <div data-campo-estructura="correo">
+            <label class="campo_admin"><span>Correo opcional</span><input name="correo" type="email" maxlength="100" autocomplete="email"></label>
+        </div>
+        <p class="mensaje_admin" id="mensaje_dialogo_estructura_admin" role="status" aria-live="polite"></p>
+        <div class="acciones_formulario_admin">
+            <button type="button" class="boton_admin secundario_admin" data-cerrar-dialogo>Cancelar</button>
+            <button type="submit" class="boton_admin principal_admin">Guardar</button>
+        </div>
+    </form>
+</dialog>
 <!-- TITULO DIALOGO TORRE ADMIN -->
 <dialog class="dialogo_admin" id="dialogo_torre_admin" aria-labelledby="titulo_torre_admin">
     <form class="formulario_admin" id="formulario_torre_admin">
