@@ -6,38 +6,28 @@
 
     <div class="contenido_barra_lateral" id="contenido_barra_lateral">
 
-        <div class="contenido_departamento" id="contenido_departamento">
+        <a class="contenido_departamento" id="contenido_departamento" href="/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/modulos/infraestructura/departamentos.php">
             Departamento
-        </div>
+        </a>
 
-        <div class="contenido_oficinas" id="contenido_oficinas">
+        <a class="contenido_oficinas" id="contenido_oficinas" href="/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/modulos/infraestructura/oficinas.php">
             Oficinas
-        </div>
+        </a>
 
-        <div class="contenido_estacionamiento" id="contenido_estacionamiento">
+        <a class="contenido_estacionamiento" id="contenido_estacionamiento" href="/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/modulos/infraestructura/estacionamientos.php">
             Estacionamientos
-        </div>
+        </a>
 
-        <div class="contenido_espacios_comunes" id="contenido_espacios_comunes">
+        <a class="contenido_espacios_comunes" id="contenido_espacios_comunes" href="/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/modulos/infraestructura/espacios_comunes.php">
             Espacios Comunes
-        </div>
+        </a>
+
+        <a class="contenido_espacios_comunes" id="boton_inicio_conserje" href="/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/inicio_conserje.php">
+            Inicio
+        </a>
 
     </div>
 
-    <div class="Stitulo_barra_lateral" id="Stitulo_barra_lateral">
-        Mensajes
-    </div>
-
-    <div class="contenido_mensajes" id="contenido_mensajes">
-
-        <div class="mensaje_residentes" id="mensaje_residentes">
-            Residentes
-        </div>
-
-        <div class="mensaje_administracion" id="mensaje_administracion">
-            Administrador
-        </div>
-
-    </div>
+   
 
 </div>
