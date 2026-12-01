@@ -90,6 +90,14 @@
     border: 0.1vw solid transparent;
 }
 
+.contenido_departamento,
+.contenido_oficinas,
+.contenido_estacionamiento,
+.contenido_espacios_comunes {
+    color: var(--color-texto-oscuro);
+    text-decoration: none;
+}
+
 .contenido_departamento:hover,
 .contenido_oficinas:hover,
 .contenido_estacionamiento:hover,
