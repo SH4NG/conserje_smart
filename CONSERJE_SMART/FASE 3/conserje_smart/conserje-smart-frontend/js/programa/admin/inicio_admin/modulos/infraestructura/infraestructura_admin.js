@@ -283,7 +283,7 @@ export function iniciarInfraestructuraAdmin() {
         celdaAdmin(fila, identificacion, tipoSeleccionado === 'residentes' ? registro.rut : '');
         celdaAdmin(fila, detalle);
         celdaAdmin(fila, activo ? 'Activo' : 'Archivado');
-        const acciones = celdaAdmin(fila);
+        const acciones = celdaAdmin(fila, '');
         acciones.append(
             botonAdmin('Editar', 'editar_estructura', registro.id, identificacion),
             botonAdmin(activo ? 'Archivar' : 'Reactivar', 'estado_estructura', registro.id, identificacion)
