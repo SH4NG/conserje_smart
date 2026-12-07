@@ -25,7 +25,7 @@ $departamentos = $datosPaqueteria['departamentos'];
     <title>Paquetería - Conserje Smart</title>
     
     <!-- CSS de paquetería -->
-    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/programa/conserje/inicio_conserje/modulos/paqueteria/paqueteria.css">
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/programa/conserje/inicio_conserje/modulos/paqueteria/paqueteria.css?v=<?= filemtime(dirname(__DIR__, 6) . '/css/programa/conserje/inicio_conserje/modulos/paqueteria/paqueteria.css'); ?>">
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/programa/conserje/inicio_conserje/barra_lateral/barra_lateral.css">
 </head>
 <body>
@@ -41,6 +41,11 @@ $departamentos = $datosPaqueteria['departamentos'];
                 ✅ Paquete registrado correctamente.
             </div>
         <?php endif; ?>
+
+        <!-- TITULO ENLACE VOLVER AL INICIO PAQUETERIA -->
+        <a class="volver_paqueteria" href="../../inicio_conserje.php">
+            <span aria-hidden="true">←</span> Volver al inicio
+        </a>
 
         <div class="cabecera-modulo">
             <h2>Gestión de Paquetería</h2>
