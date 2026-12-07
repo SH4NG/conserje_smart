@@ -8,8 +8,6 @@ if ($nombreConserje === '') {
     $nombreConserje = 'Conserje';
 }
 ?>
-<link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/programa/conserje/inicio_conserje/modulos/bitacora/vista_previa_bitacora.css">
-
 <!-- TITULO 1 CONTENEDOR VISTA PREVIA BITACORA -->
     <div class="contenedor_vista_previa_bitacora" id="contenedor_vista_previa_bitacora"
         data-time-zone="America/Santiago"
@@ -34,7 +32,13 @@ if ($nombreConserje === '') {
 
         <!-- TITULO 4 CONTENIDO RESULTADO BITACORA -->
         <div class="contenido_vista_previa" id="contenido_vista_previa"
-            aria-label="Resultado del análisis de la novedad"></div>
+            aria-label="Resultado del análisis de la novedad">
+            <!-- TITULO 5 VISTA PREVIA BITACORA VACIA -->
+            <div class="vista_previa_bitacora_vacia">
+                <strong>Sin novedades para mostrar</strong>
+                <p>Escribe una novedad y usa «Estructurar con IA» para verla aquí.</p>
+            </div>
+        </div>
     </div>
 
 <script src="/conserje_smart/conserje-smart-frontend/js/programa/conserje/inicio_conserje/modulos/bitacora/vista_previa_bitacora.js?v=20261015-2"></script>
