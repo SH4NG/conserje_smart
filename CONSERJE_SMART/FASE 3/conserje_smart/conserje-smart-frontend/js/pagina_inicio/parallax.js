@@ -1,26 +1,38 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const elementosParallax = document.querySelectorAll('[data-speed]');
-    let ticking = false;
+// TITULO 1 APLICAR PARALLAX EN PORTADA
+(() => {
+    const configuracion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const elementos = [...document.querySelectorAll('.landing-wrapper [data-speed]')]
+        .map(elemento => ({ elemento, velocidad: Number(elemento.dataset.speed) }))
+        .filter(({ velocidad }) => Number.isFinite(velocidad));
+    let cuadro = 0;
 
-    window.addEventListener('scroll', function() {
-        if (!ticking) {
-            window.requestAnimationFrame(function() {
-                moverElementos();
-                ticking = false;
-            });
-            ticking = true;
+    function actualizar() {
+        cuadro = 0;
+        for (const { elemento, velocidad } of elementos) {
+            const desplazamiento = window.scrollY * velocidad;
+            elemento.style.setProperty('--desplazamiento-parallax', desplazamiento + 'px');
         }
-    });
-
-    function moverElementos() {
-        let scrollY = window.scrollY;
-
-        elementosParallax.forEach(elemento => {
-            const velocidad = parseFloat(elemento.getAttribute('data-speed'));
-            // Calculamos el desplazamiento basado en el scroll actual
-            const desplazamiento = scrollY * velocidad;
-            // Aplicamos la transformación. Si subes, el valor se resta y se mueve al revés.
-            elemento.style.transform = `translateY(${desplazamiento}px)`;
-        });
     }
-});
+
+    function solicitarCuadro() {
+        if (!cuadro) {
+            cuadro = window.requestAnimationFrame(actualizar);
+        }
+    }
+
+    // TITULO 2 AJUSTAR EL MOVIMIENTO SEGUN LA PREFERENCIA
+    function configurar() {
+        if (configuracion.matches && elementos.length) {
+            window.addEventListener('scroll', solicitarCuadro, { passive: true });
+            solicitarCuadro();
+        } else {
+            window.removeEventListener('scroll', solicitarCuadro);
+            window.cancelAnimationFrame(cuadro);
+            cuadro = 0;
+            elementos.forEach(({ elemento }) => elemento.style.removeProperty('--desplazamiento-parallax'));
+        }
+    }
+
+    configuracion.addEventListener('change', configurar);
+    configurar();
+})();

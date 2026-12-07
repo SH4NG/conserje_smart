@@ -1,21 +1,28 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const secciones = document.querySelectorAll('.seccion-animada');
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // Si la sección ENTRA en pantalla, la mostramos
-                entry.target.classList.add('visible');
+// TITULO 1 ANIMAR LAS SECCIONES AL ENTRAR Y SALIR DE PANTALLA
+(() => {
+    if (!('IntersectionObserver' in window)) return;
+
+    const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const secciones = document.querySelectorAll('.landing-wrapper .seccion-animada');
+    const observador = new IntersectionObserver((entradas) => {
+        for (const entrada of entradas) {
+            entrada.target.classList.toggle('visible', entrada.isIntersecting);
+        }
+    }, { threshold: 0.15 });
+
+    function configurarAnimaciones() {
+        observador.disconnect();
+        const activar = !movimientoReducido.matches;
+        for (const seccion of secciones) {
+            seccion.classList.toggle('animacion_preparada', activar);
+            if (activar) {
+                observador.observe(seccion);
             } else {
-                // Si la sección SALE de la pantalla, la ocultamos de nuevo
-                entry.target.classList.remove('visible');
+                seccion.classList.remove('visible');
             }
-        });
-    }, { 
-        // threshold: 0.15 significa que se activa cuando el 15% de la sección es visible.
-        // Puedes ajustarlo a 0.1 o 0.2 según tu gusto.
-        threshold: 0.15 
-    });
-    
-    secciones.forEach(s => observer.observe(s));
-});
+        }
+    }
+
+    movimientoReducido.addEventListener('change', configurarAnimaciones);
+    configurarAnimaciones();
+})();
