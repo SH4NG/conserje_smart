@@ -5,7 +5,7 @@
     <p>
         Nos interesa conocer tu opinión y responder tus consultas. Escríbenos y nuestro equipo se pondrá en contacto contigo.
     </p>
-    <a class="enlace_consultas" href="mailto:Conserje_Smart@gmail.com">
-        Conserje_Smart@gmail.com
+    <a class="enlace_consultas" href="mailto:contacto.conserjesmart@gmail.com">
+        contacto.conserjesmart@gmail.com
     </a>
 </div>

@@ -1,3 +1,10 @@
+<?php
+// TITULO VERSION DE RECURSOS DE PORTADA
+$raizFrontendPortada = dirname(__DIR__, 2);
+$versionCssPortada = filemtime($raizFrontendPortada . '/css/pagina_inicio/inicio/inicio.css');
+$versionScrollPortada = filemtime($raizFrontendPortada . '/js/pagina_inicio/scroll_animaciones.js');
+$versionParallaxPortada = filemtime($raizFrontendPortada . '/js/pagina_inicio/parallax.js');
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,8 +14,12 @@
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/pagina_inicio.css">
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/cabecera/cabecera.css">
     
-    <!-- CSS del módulo Inicio -->
-    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/inicio/inicio.css">
+    <!-- TITULO ESTILOS PIE PAGINA -->
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/pie_pagina/pie_pagina.css">
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/pie_pagina/navegacion_pie_pagina.css">
+
+    <!-- TITULO ESTILOS PORTADA -->
+    <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/inicio/inicio.css?v=<?= $versionCssPortada; ?>">
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/inicio/quienes_somos/quienes_somos.css">
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/inicio/nuestro_objetivo/nuestro_objetivo.css">
     <link rel="stylesheet" href="/conserje_smart/conserje-smart-frontend/css/pagina_inicio/inicio/nuestra_vision/nuestra_vision.css">
@@ -21,17 +32,21 @@
     <title> INICIO - Conserje Smart </title>
 </head>
 <body>
-    <!-- Contenido de la cabecera -->
+    <!-- TITULO CABECERA -->
     <?php include __DIR__ . '/cabecera/cabecera.php'; ?>
 
-    <!-- Contenido pagina inicio (Incluye inicio.php) -->
-    <?php include __DIR__ . '/inicio/inicio.php'; ?>
+    <!-- TITULO PORTADA -->
+    <main class="contenedor_portada">
+        <?php include __DIR__ . '/inicio/inicio.php'; ?>
+    </main>
 
-    <!-- Contenido del pie de pagina -->
+    <!-- TITULO PIE PAGINA PORTADA -->
+    <footer class="pie_pagina_portada">
+        <?php include __DIR__ . '/pie_pagina/pie_pagina.php'; ?>
+    </footer>
 
-    <<!-- Script de animaciones de Scroll -->
-    
-    <script src="/conserje_smart/conserje-smart-frontend/js/pagina_inicio/scroll_animaciones.js"></script>
-    <script src="/conserje_smart/conserje-smart-frontend/js/pagina_inicio/parallax.js"></script>
+    <!-- TITULO ANIMACIONES PORTADA -->
+    <script defer src="/conserje_smart/conserje-smart-frontend/js/pagina_inicio/scroll_animaciones.js?v=<?= $versionScrollPortada; ?>"></script>
+    <script defer src="/conserje_smart/conserje-smart-frontend/js/pagina_inicio/parallax.js?v=<?= $versionParallaxPortada; ?>"></script>
 </body>
 </html>
