@@ -58,7 +58,7 @@ $fechaActual = date('d/m/Y');
                                 </span>
                                 <div class="descripcion_actividades_inicio">
                                     <h2 id="titulo_actividades_inicio">Novedades y Actividades</h2>
-                                    <p>Últimos ingresos de visitas del condominio.</p>
+                                    <p>Actividad reciente de Visitas, Paquetería y Bitácora.</p>
                                 </div>
                             </div>
                             <span class="contador_actividades_inicio" id="contador_actividades_inicio" hidden></span>
@@ -66,16 +66,20 @@ $fechaActual = date('d/m/Y');
 
                         <!-- TITULO CONTROLES ACTIVIDADES INICIO -->
                         <div class="controles_actividades_inicio">
-                            <p class="mensaje_actividades_inicio" id="mensaje_actividades_inicio" role="status" aria-live="polite">Cargando visitas recientes...</p>
+                            <p class="mensaje_actividades_inicio" id="mensaje_actividades_inicio" role="status" aria-live="polite">Cargando actividades recientes…</p>
                             <button class="actualizar_actividades_inicio" id="actualizar_actividades_inicio" type="button">Actualizar</button>
                         </div>
 
                         <!-- TITULO LISTA ACTIVIDADES -->
                         <ul class="lista_actividades" id="lista_actividades_inicio" aria-labelledby="titulo_actividades_inicio" aria-busy="true"></ul>
 
-                        <!-- TITULO ENLACE VISITAS INICIO -->
-                        <a class="enlace_visitas_inicio" href="/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/modulos/visita/visita.php#contenedor_tablero_visita">Ver todas las visitas <span aria-hidden="true">→</span></a>
-                        <noscript>Activa JavaScript para consultar las visitas recientes o utiliza el enlace al tablero.</noscript>
+                        <!-- TITULO ENLACES DE ACTIVIDADES INICIO -->
+                        <nav class="enlaces_actividades_inicio" aria-label="Módulos de novedades y actividades">
+                            <a class="enlace_actividad_inicio" href="./modulos/visita/visita.php#contenedor_tablero_visita">Ver visitas <span aria-hidden="true">→</span></a>
+                            <a class="enlace_actividad_inicio" href="./modulos/paqueteria/paqueteria.php">Ver paquetería <span aria-hidden="true">→</span></a>
+                            <a class="enlace_actividad_inicio" href="./modulos/bitacora/novedades.php">Ver bitácora <span aria-hidden="true">→</span></a>
+                        </nav>
+                        <noscript>Usa los enlaces a los módulos para consultar sus registros.</noscript>
                     </div>
 
                 <!-- TITULO 8 CONTENEDOR ATAJOS CONTENIDO -->
