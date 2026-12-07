@@ -1,14 +1,16 @@
 /* =========================================
    CORRECCIÓN DE SCROLL Y LAYOUT
    ========================================= */
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
+html {
     scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+.contenedor_portada section[id] {
+    scroll-margin-top: 1rem;
 }
 
 /* =========================================
@@ -423,44 +425,46 @@ html, body {
    ANIMACIONES DE SCROLL Y DESLIZAMIENTO (AJUSTADAS)
    ========================================= */
 .seccion-animada {
-    opacity: 0;
-    /* Aumentamos el desplazamiento inicial para que sea más notorio */
-    transform: translateY(80px);
-    /* AUMENTAMOS LA DURACIÓN A 1.6s Y USAMOS UNA CURVA MÁS SUAVE */
-    transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), 
-                transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
+    --entrada-x: 0px;
+    --entrada-y: 80px;
 }
 
 .seccion-animada.slide-left {
-    /* Aumentamos la distancia a 150px */
-    transform: translateX(-150px); 
+    --entrada-x: -150px;
+    --entrada-y: 0px;
 }
 
 .seccion-animada.slide-right {
-    /* Aumentamos la distancia a 150px */
-    transform: translateX(150px); 
+    --entrada-x: 150px;
+    --entrada-y: 0px;
 }
 
-.seccion-animada.visible {
-    opacity: 1;
-    transform: translateY(0) translateX(0); 
-}
-
-/* Animaciones de entrada para el Hero */
-.animar-entrada {
+.seccion-animada.animacion_preparada {
     opacity: 0;
-    transform: translateY(30px);
-    /* Animación de entrada del Hero un poco más larga (1.5s) */
-    animation: fadeUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform: translate(var(--entrada-x), var(--entrada-y));
+    transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.delay-1 { animation-delay: 0.2s; }
-.delay-2 { animation-delay: 0.4s; }
-.delay-3 { animation-delay: 0.6s; }
-.delay-4 { animation-delay: 0.8s; }
+.seccion-animada.animacion_preparada.visible,
+.seccion-animada.animacion_preparada:focus-within,
+.seccion-animada.animacion_preparada:target {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.seccion-animada.animacion_preparada.visible .animar-entrada {
+    animation: fadeUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--retraso-entrada, 0s);
+}
+
+.delay-1 { --retraso-entrada: .2s; }
+.delay-2 { --retraso-entrada: .4s; }
+.delay-3 { --retraso-entrada: .6s; }
+.delay-4 { --retraso-entrada: .8s; }
 
 @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
@@ -495,7 +499,65 @@ html, body {
     }
 }
 
-[data-speed] {
-    will-change: transform;
-    transition: transform 0.1s cubic-bezier(0.25, 0.8, 0.25, 1);
+/* TITULO PARALLAX PORTADA */
+.landing-wrapper [data-speed] {
+    translate: 0 var(--desplazamiento-parallax, 0px);
+    transition: translate .1s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* TITULO NAVEGACION Y CONTACTOS DE PORTADA */
+.pie_pagina_portada .navegacion_pie_pagina,
+.pie_pagina_portada .contactos_pie_pagina {
+    font-size: 1rem;
+}
+
+.pie_pagina_portada .btn_navegacion,
+.pie_pagina_portada .contactos_pie_pagina a {
+    font-size: .875rem;
+}
+
+@media (max-width: 600px) {
+    .pie_pagina_portada .parte_superior_pie_pagina {
+        flex-direction: column;
+        gap: 1.25rem;
+        padding-block: 1rem;
+    }
+
+    .pie_pagina_portada .contenedor_navegacion_pie_pagina,
+    .pie_pagina_portada .contenedor_logo_pie_pagina,
+    .pie_pagina_portada .contenedor_contactos_pie_pagina {
+        width: 100%;
+    }
+
+    .pie_pagina_portada .contactos_pie_pagina,
+    .pie_pagina_portada .btn_navegacion {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* TITULO PREFERENCIA DE MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .landing-wrapper *,
+    .landing-wrapper *::before,
+    .landing-wrapper *::after {
+        animation: none;
+        transition: none;
+    }
+
+    .seccion-animada.animacion_preparada,
+    .seccion-animada.animacion_preparada.visible .animar-entrada {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+
+    .landing-wrapper [data-speed] {
+        translate: none;
+        transition: none;
+    }
 }
