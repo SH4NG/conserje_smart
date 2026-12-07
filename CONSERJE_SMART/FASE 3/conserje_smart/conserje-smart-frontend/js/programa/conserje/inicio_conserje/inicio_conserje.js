@@ -1,7 +1,35 @@
-// TITULO 1 IMPORTAR LAS CONSULTAS EXISTENTES DE VISITA
-import { listarVisitas, etiquetaDepartamento } from './modulos/visita/backend_visita/listar_visita.js';
+// TITULO 1 DEFINIR LAS FUENTES DEL PANEL DE INICIO
+import { etiquetaDepartamento } from './modulos/visita/backend_visita/listar_visita.js';
 
-// TITULO 2 MOSTRAR LA FECHA DEL INGRESO EN EL HORARIO DE SANTIAGO
+const rutaActividadesInicio = '/conserje_smart/conserje-smart-backend/php/programa/conserje/inicio_conserje/listar_actividades_inicio.php';
+const rutaModulosInicio = './modulos/';
+const tiposActividadInicio = {
+    visita: { titulo: 'Visita registrada', icono: 'persona', clase: 'actividad_visita' },
+    paquete_recibido: { titulo: 'Paquete recibido', icono: 'paquete', clase: 'actividad_paquete' },
+    paquete_retirado: { titulo: 'Paquete retirado', icono: 'paquete', clase: 'actividad_paquete' },
+    bitacora: { titulo: 'Novedad de bitácora', icono: 'bitacora', clase: 'actividad_bitacora' }
+};
+
+// TITULO 2 CONSULTAR LAS ACTIVIDADES DEL CONDOMINIO
+async function listarActividadesInicio(signal) {
+    const respuesta = await fetch(rutaActividadesInicio, {
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+        signal
+    });
+    if (!respuesta.ok) {
+        const error = new Error('No se pudieron consultar las actividades.');
+        error.codigoHttp = respuesta.status;
+        throw error;
+    }
+    const resultado = await respuesta.json();
+    if (resultado.exito !== true || !Array.isArray(resultado.datos)) {
+        throw new Error('El servidor no devolvió un listado de actividades válido.');
+    }
+    return resultado.datos;
+}
+
+// TITULO 3 MOSTRAR LA FECHA DE ACTIVIDAD EN HORARIO DE SANTIAGO
 export function fechaActividadInicio(valor, ahora = new Date()) {
     const partes = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(valor || '');
     if (!partes) return 'Fecha no disponible';
@@ -15,7 +43,7 @@ export function fechaActividadInicio(valor, ahora = new Date()) {
     return `${etiqueta}, ${partes[4]}:${partes[5]}`;
 }
 
-// TITULO 3 CREAR ICONOS SIN DEPENDENCIAS EXTERNAS
+// TITULO 4 CREAR ICONOS SIN DEPENDENCIAS EXTERNAS
 function iconoActividadInicio(tipo) {
     const espacio = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(espacio, 'svg');
@@ -29,6 +57,8 @@ function iconoActividadInicio(tipo) {
     svg.setAttribute('focusable', 'false');
     const trazos = {
         persona: ['M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z', 'M4 21v-2a8 8 0 0 1 16 0v2H4Z'],
+        paquete: ['m3 7 9-4 9 4v10l-9 4-9-4z', 'm3 7 9 4 9-4M12 11v10M7.5 5l9 4'],
+        bitacora: ['M5 4h14v16H5z', 'M8 8h8m-8 4h8m-8 4h5'],
         reloj: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', 'M12 7v5l3 2'],
         flecha: ['m9 5 7 7-7 7']
     };
@@ -40,7 +70,7 @@ function iconoActividadInicio(tipo) {
     return svg;
 }
 
-// TITULO 4 INICIALIZAR LOS ELEMENTOS DE NOVEDADES
+// TITULO 5 INICIALIZAR LOS ELEMENTOS DE NOVEDADES
 export function inicializarActividadesInicio() {
     const lista = document.getElementById('lista_actividades_inicio');
     if (!lista) return;
@@ -52,35 +82,53 @@ export function inicializarActividadesInicio() {
     let sinPermiso = false;
     let ultimaVersion = null;
 
-    // TITULO 5 DIBUJAR LOS CINCO INGRESOS MAS RECIENTES
-    // los nombres, RUT y departamentos siempre se incorporan como texto
-    function dibujar(visitas) {
+    // TITULO 6 DIBUJAR LAS ACTIVIDADES RECIENTES
+    function dibujar(actividades) {
         const fragmento = document.createDocumentFragment();
-        for (const visita of visitas) {
+        for (const actividad of actividades) {
+            const tipo = tiposActividadInicio[actividad.tipo];
             const fila = document.createElement('li');
             const enlace = document.createElement('a');
-            enlace.className = 'actividad_item actividad_visita_inicio';
-            enlace.href = `/conserje_smart/conserje-smart-frontend/php/programa/conserje/inicio_conserje/modulos/visita/visita.php?visita=${encodeURIComponent(visita.id_visita)}#contenedor_tablero_visita`;
-            const icono = document.createElement('span');
-            icono.className = 'actividad_icono actividad_visita';
-            icono.appendChild(iconoActividadInicio('persona'));
+            enlace.className = 'actividad_item actividad_enlace_inicio';
+
             const contenido = document.createElement('div');
             contenido.className = 'detalle_actividad_inicio';
             const titulo = document.createElement('strong');
-            titulo.textContent = 'Visita registrada';
+            titulo.textContent = tipo.titulo;
             const descripcion = document.createElement('p');
-            descripcion.textContent = `Ingreso de visitante: ${visita.nombre_visitante} (RUT ${visita.rut_visitante})`;
-            const departamento = document.createElement('p');
-            departamento.textContent = etiquetaDepartamento(visita);
-            contenido.append(titulo, descripcion, departamento);
+            const detalle = document.createElement('p');
+
+            if (actividad.tipo === 'visita') {
+                enlace.href = rutaModulosInicio + 'visita/visita.php?visita=' + encodeURIComponent(actividad.id) + '#contenedor_tablero_visita';
+                descripcion.textContent = `${actividad.nombre} (RUT ${actividad.detalle})`;
+                detalle.textContent = etiquetaDepartamento(actividad);
+            } else if (actividad.tipo === 'bitacora') {
+                enlace.href = rutaModulosInicio + 'bitacora/novedades.php';
+                descripcion.textContent = actividad.nombre;
+                detalle.textContent = actividad.detalle || '';
+            } else {
+                const bandeja = actividad.bandeja === 'retirados' ? 'retirados' : 'pendientes';
+                enlace.href = rutaModulosInicio + 'paqueteria/paqueteria.php?tab=' + bandeja;
+                descripcion.textContent = actividad.nombre || 'Empresa sin informar';
+                detalle.textContent = etiquetaDepartamento(actividad);
+            }
+
+            contenido.append(titulo, descripcion);
+            if (detalle.textContent) contenido.append(detalle);
+
+            const icono = document.createElement('span');
+            icono.className = 'actividad_icono ' + tipo.clase;
+            icono.appendChild(iconoActividadInicio(tipo.icono));
+
             const fecha = document.createElement('span');
             fecha.className = 'fecha_actividad_inicio';
             fecha.appendChild(iconoActividadInicio('reloj'));
             const hora = document.createElement('time');
-            hora.dateTime = visita.fecha_hora_ingreso.replace(' ', 'T');
-            hora.textContent = fechaActividadInicio(visita.fecha_hora_ingreso);
-            hora.title = 'Hora de Santiago: ' + visita.fecha_hora_ingreso;
+            hora.dateTime = actividad.fecha.replace(' ', 'T');
+            hora.textContent = fechaActividadInicio(actividad.fecha);
+            hora.title = 'Hora de Santiago: ' + actividad.fecha;
             fecha.appendChild(hora);
+
             const flecha = iconoActividadInicio('flecha');
             flecha.classList.add('flecha_actividad_inicio');
             enlace.append(icono, contenido, fecha, flecha);
@@ -90,19 +138,19 @@ export function inicializarActividadesInicio() {
         lista.replaceChildren(fragmento);
     }
 
-    // TITULO 6 CONSULTAR SOLO LAS VISITAS DEL CONDOMINIO AUTENTICADO
+    // TITULO 7 CARGAR LAS ACTIVIDADES DEL CONDOMINIO
     async function cargar({ manual = false } = {}) {
-        clearTimeout(temporizador);
         if (solicitud || document.hidden || sinPermiso || !navigator.onLine) return;
+        clearTimeout(temporizador);
         const actual = new AbortController();
         const limiteEspera = setTimeout(() => actual.abort(new DOMException('La consulta tardó demasiado.', 'TimeoutError')), 15000);
         solicitud = actual;
         actualizar.disabled = true;
         lista.setAttribute('aria-busy', 'true');
-        if (manual || ultimaVersion === null) mensaje.textContent = 'Cargando visitas recientes...';
+        if (manual || ultimaVersion === null) mensaje.textContent = 'Cargando actividades recientes…';
         try {
-            const resultado = await listarVisitas({ estado: 'todas', pagina: 1, signal: actual.signal });
-            const recientes = resultado.datos.slice(0, 5);
+            const recientes = (await listarActividadesInicio(actual.signal))
+                .filter(actividad => Object.hasOwn(tiposActividadInicio, actividad.tipo));
             const version = JSON.stringify(recientes);
             // evita reemplazar un enlace que el conserje tiene enfocado
             if (version !== ultimaVersion) {
@@ -112,7 +160,7 @@ export function inicializarActividadesInicio() {
             contador.hidden = false;
             contador.textContent = `${recientes.length} ${recientes.length === 1 ? 'reciente' : 'recientes'}`;
             mensaje.classList.remove('error');
-            mensaje.textContent = recientes.length ? 'Mostrando los últimos registros de visitas.' : 'Todavía no hay visitas registradas en este condominio.';
+            mensaje.textContent = recientes.length ? 'Ordenadas de la más reciente a la más antigua.' : 'Todavía no hay actividades en este condominio.';
         } catch (error) {
             if (error.name === 'AbortError') return;
             if ([401, 403].includes(error.codigoHttp)) {
@@ -123,8 +171,8 @@ export function inicializarActividadesInicio() {
             }
             mensaje.classList.add('error');
             mensaje.textContent = sinPermiso
-                ? 'Tu sesión no permite consultar las visitas. Inicia sesión como conserje nuevamente.'
-                : 'No se pudieron actualizar las visitas. ' + (ultimaVersion === null ? 'Pulsa Actualizar para reintentar.' : 'Se conservan los últimos datos recibidos; pulsa Actualizar para reintentar.');
+                ? 'Tu sesión no permite consultar las actividades. Inicia sesión como conserje nuevamente.'
+                : 'No se pudieron actualizar las actividades. ' + (ultimaVersion === null ? 'Pulsa Actualizar para reintentar.' : 'Se conservan los últimos datos recibidos; pulsa Actualizar para reintentar.');
         } finally {
             clearTimeout(limiteEspera);
             if (solicitud === actual) {
@@ -136,7 +184,7 @@ export function inicializarActividadesInicio() {
         }
     }
 
-    // TITULO 7 ACTUALIZAR MIENTRAS EL INICIO ESTE VISIBLE
+    // TITULO 8 ACTUALIZAR MIENTRAS EL INICIO ESTE VISIBLE
     function programarActualizacion() {
         clearTimeout(temporizador);
         if (!document.hidden && !sinPermiso && navigator.onLine) temporizador = setTimeout(cargar, 30000);
@@ -156,17 +204,19 @@ export function inicializarActividadesInicio() {
         mensaje.textContent = 'Sin conexión. Las novedades se actualizarán cuando vuelva la conexión.';
     });
     window.addEventListener('online', () => cargar());
-    window.addEventListener('pageshow', () => cargar());
+    window.addEventListener('pageshow', (evento) => {
+        if (evento.persisted) cargar();
+    });
     window.addEventListener('pagehide', () => { clearTimeout(temporizador); solicitud?.abort(); });
     document.addEventListener('visita:actualizada', () => cargar());
     if (navigator.onLine) cargar();
     else {
         lista.setAttribute('aria-busy', 'false');
-        mensaje.textContent = 'Sin conexión. Conéctate para consultar las visitas recientes.';
+        mensaje.textContent = 'Sin conexión. Conéctate para consultar las actividades recientes.';
     }
 }
 
-// TITULO 8 INICIAR LAS NOVEDADES CON LA ESTRUCTURA DISPONIBLE
+// TITULO 9 INICIAR LAS NOVEDADES CON LA ESTRUCTURA DISPONIBLE
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', inicializarActividadesInicio, { once: true });
 } else {
