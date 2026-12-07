@@ -274,3 +274,20 @@ body {
     }
 
 }
+
+/* TITULO 22 ENLACE VOLVER AL INICIO VISITA */
+.enlace_volver_inicio_visita {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .75rem;
+    padding-inline: .85rem;
+    text-decoration: none;
+}
+
+.enlace_volver_inicio_visita > span {
+    font-size: 1.1rem;
+    line-height: 1;
+}

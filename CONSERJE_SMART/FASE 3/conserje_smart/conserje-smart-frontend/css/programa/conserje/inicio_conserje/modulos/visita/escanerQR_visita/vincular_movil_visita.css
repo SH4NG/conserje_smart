@@ -251,6 +251,7 @@
 }
 
 /* TITULO 14 SIMPLIFICAR EL PANEL CON EL TELEFONO VINCULADO */
+.contenedor_vincular_movil_visita[data-estado="sin_conexion"] .instrucciones_vincular_movil_visita,
 .contenedor_vincular_movil_visita[data-estado="activo"] .instrucciones_vincular_movil_visita,
 .contenedor_vincular_movil_visita[data-estado="activo"] #generar_qr_movil_visita {
     display: none;
