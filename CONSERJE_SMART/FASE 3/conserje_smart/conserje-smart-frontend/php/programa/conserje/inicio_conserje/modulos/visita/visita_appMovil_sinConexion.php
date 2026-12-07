@@ -12,7 +12,7 @@
     <!-- TITULO CONTENEDOR SIN CONEXION VISITA -->
     <main class="contenedor_sin_conexion_visita">
         <!-- TITULO ICONO SIN CONEXION VISITA -->
-        <img class="icono_sin_conexion_visita" src="/conserje_smart/conserje-smart-frontend/imagenes/programa/conserje/inicio_conserje/modulos/visita/visita_appMovil/icono_visita_192.png" width="96" height="96" alt="Conserje Smart">
+        <img class="icono_sin_conexion_visita" src="/conserje_smart/conserje-smart-frontend/imagenes/programa/conserje/inicio_conserje/modulos/visita/escanerQR_visita/appMovil_visita/icono_visita_192.png" width="96" height="96" alt="Conserje Smart">
         <h1>No hay conexión con el servidor</h1>
         <p>Conecta el teléfono a internet o a la red del condominio y vuelve a abrir la app.</p>
         <p>Las visitas necesitan confirmación del servidor para quedar registradas.</p>

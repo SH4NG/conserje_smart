@@ -59,6 +59,11 @@ header('Referrer-Policy: no-referrer');
         <section class="cabecera_visita" id="cabecera_visita">
             <!-- TITULO TITULOS CABECERA VISITA -->
             <div class="titulos_cabecera_visita">
+                <!-- TITULO ENLACE VOLVER AL INICIO VISITA -->
+                <a class="boton_secundario_visita enlace_volver_inicio_visita" href="../../inicio_conserje.php">
+                    <span aria-hidden="true">←</span>
+                    Volver al inicio
+                </a>
                 <span class="etiqueta_seccion">Acceso residencial</span>
                 <h1>Registro de visitas</h1>
                 <p class="descripcion_cabecera_visita">Escanea en el móvil. Confirma el ingreso aquí.</p>
