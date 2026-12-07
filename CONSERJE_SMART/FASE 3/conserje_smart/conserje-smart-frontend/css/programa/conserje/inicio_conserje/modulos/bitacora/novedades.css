@@ -1,267 +1,280 @@
-
-/* CONFIGURACION GENERAL DE LA PAGINA */
-
-body{
+/* TITULO 1 PAGINA DE NOVEDADES */
+.pagina_listado_bitacora {
+    --novedades-dorado: #e5ba31;
+    --novedades-texto: #1a1a1a;
+    --novedades-secundario: #555650;
+    --novedades-borde: #dedbd1;
     margin: 0;
+    background: #f5f5f2;
+    color: var(--novedades-texto);
+    font: 1rem/1.5 'Syne', system-ui, sans-serif;
 }
 
-/* TITULO 1 CONTENEDOR PRINCIPAL DE NOVEDADES */
-.pagina_novedades {
-    width: 90%;
-    min-height: 60vh;
-    margin: 4vh auto;
-    padding: 2vw;
+.pagina_novedades, .pagina_novedades * {
     box-sizing: border-box;
-    color: #1a1a1a;
-    font-family: 'Syne', sans-serif;
 }
 
-/* TITULO 2 ENCABEZADO DE NOVEDADES */
-.encabezado_novedades {
+.pagina_novedades {
+    width: min(100% - clamp(2rem, 8vw, 7rem), 90rem);
+    min-height: 55vh;
+    margin: 0 auto;
+    padding: clamp(2rem, 4.5vw, 3.75rem) 0 clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.pagina_novedades :focus-visible {
+    outline: 2px solid #896409;
+    outline-offset: 3px;
+}
+
+/* TITULO 2 ENCABEZADO Y NAVEGACION */
+.encabezado_novedades, .controles_novedades {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2vw;
-    margin-bottom: 2vh;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+}
+
+.encabezado_novedades {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--novedades-borde);
 }
 
 .encabezado_novedades h1 {
+    flex: 1 1 18rem;
     margin: 0;
-    font-size: 2vw;
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -.04em;
 }
 
-/* TITULO 3 ENLACE PARA VOLVER A BITACORA */
-.volver_bitacora {
-    padding: 0.8vh 1.2vw;
-    border-radius: 0.7vw;
-    background: #e5ba31;
-    color: #1a1a1a;
-    font-size: 0.9vw;
+.volver_bitacora, .actualizar_novedades {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem .95rem;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    color: var(--novedades-texto);
+    font: inherit;
+    font-size: .95rem;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
 }
 
-.volver_bitacora:hover {
-    background: #ffc72c;
+.volver_bitacora {
+    background: var(--novedades-dorado);
 }
 
-/* TITULO 4 ESTADO DE CARGA */
+.volver_bitacora:hover { background: #f1c94b; }
+
+.actualizar_novedades {
+    border-color: var(--novedades-borde);
+    background: #fff;
+}
+
+.actualizar_novedades:hover:not(:disabled) {
+    border-color: #b79328;
+    background: #fff9e6;
+}
+
+.volver_bitacora:active, .actualizar_novedades:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.actualizar_novedades[hidden] { display: none; }
+
+.actualizar_novedades:disabled {
+    opacity: .66;
+    cursor: wait;
+}
+
+/* TITULO 3 CONTROLES Y ESTADO DEL LISTADO */
+.controles_novedades {
+    margin: 1.15rem 0;
+}
+
 .estado_lista_novedades {
-    font-size: 0.9vw;
-    font-weight: 700;
-}
-
-/* TITULO 5 CONTENEDOR DE TARJETAS */
-.novedades {
-    display: flex;
-    flex-direction: column;
-    gap: 1vh;
-}
-
-/* TITULO 6 TARJETA DE NOVEDAD */
-.tarjeta_novedad {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8vh;
-    padding: 1vw;
-    border: 0.12vw solid #d5a900;
-    border-radius: 1vw;
-    background: #ffca2c;
-    color: #111111;
-}
-
-/* TITULO 7 ENCABEZADO DE TARJETA */
-.encabezado_tarjeta_novedad {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1vw;
-}
-
-.contenido_principal_tarjeta {
+    flex: 1 1 13rem;
     min-width: 0;
-}
-
-/* TITULO 8 TITULO DE NOVEDAD */
-.titulo_tarjeta_novedad {
-    margin: 0 0 0.6vh;
-    font-size: 1.4vw;
-    font-style: italic;
-    font-weight: 800;
-}
-
-/* TITULO 9 DESCRIPCION DE NOVEDAD */
-.descripcion_tarjeta_novedad {
-    min-height: 6vh;
-    padding: 0.8vw;
-    border: 0.12vw solid #111111;
-    border-radius: 0.7vw;
-    background: #ffffff;
-    font-size: 0.9vw;
-    line-height: 1.4;
+    margin: 0;
+    color: var(--novedades-secundario);
+    font-weight: 650;
     overflow-wrap: anywhere;
 }
 
-/* TITULO 10 INFORMACION DE AUTOR Y FECHA */
+.estado_lista_novedades[data-estado="error"] { color: #962f24; }
+
+/* TITULO 4 TARJETAS DE NOVEDADES */
+.novedades {
+    display: grid;
+    gap: 1.4rem;
+}
+
+.tarjeta_novedad {
+    display: grid;
+    gap: clamp(1.1rem, 2.3vw, 1.65rem);
+    min-width: 0;
+    padding: clamp(1rem, 2.8vw, 2rem);
+    border: 1px solid #e3cf91;
+    border-top: 4px solid var(--novedades-dorado);
+    border-radius: 1.15rem;
+    background: linear-gradient(135deg, #fffaeb, #fff1c9);
+    box-shadow: 0 .45rem 1.5rem #1a1a1a0a;
+    overflow-wrap: anywhere;
+    animation: entrada_tarjeta_novedad .28s ease-out both;
+}
+
+.tarjeta_novedad:nth-child(2) { animation-delay: .05s; }
+.tarjeta_novedad:nth-child(3) { animation-delay: .1s; }
+
+/* TITULO 5 ENCABEZADO DE TARJETA */
+.encabezado_tarjeta_novedad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+    align-items: start;
+    gap: clamp(.85rem, 2vw, 1.5rem);
+}
+
+.titulo_tarjeta_novedad {
+    margin: 0 0 .7rem;
+    font-size: clamp(1.25rem, 2.35vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.descripcion_tarjeta_novedad {
+    min-height: 4.75rem;
+    margin: 0;
+    padding: .8rem 1rem;
+    border: 1px solid #ebdfbd;
+    border-radius: .75rem;
+    background: #fff;
+    color: #292923;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+/* TITULO 6 AUTOR Y FECHA DE REGISTRO */
 .autor_tarjeta_novedad {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5vh;
-    font-size: 0.8vw;
-    font-weight: 700;
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    padding: .8rem .7rem;
+    border: 1px solid #e9d697;
+    border-radius: .75rem;
+    background: #fff9e7;
     text-align: center;
 }
 
 .icono_autor_tarjeta_novedad {
-    width: 4vw;
-    height: auto;
+    width: 3.25rem;
+    height: 3.25rem;
     object-fit: contain;
+}
+
+.nombre_autor_tarjeta_novedad {
+    min-width: 0;
+    font-weight: 750;
 }
 
 .fecha_hora_tarjeta_novedad {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.3vh;
-    white-space: nowrap;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .15rem .5rem;
+    color: var(--novedades-secundario);
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
 }
 
-/* TITULO 11 DETALLES DE NOVEDAD */
+/* TITULO 7 CUADRICULA DE DETALLES */
 .detalles_tarjeta_novedad {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15%, 1fr));
-    gap: 0.7vw;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .7rem;
+    margin: 0;
 }
 
 .detalle_tarjeta_novedad {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3vh;
+    display: grid;
+    align-content: start;
+    gap: .25rem;
     min-width: 0;
-    padding: 0.7vw;
-    border: 0.1vw solid #111111;
-    border-radius: 0.6vw;
-    background: #ffffff;
-    overflow-wrap: anywhere;
+    padding: .75rem .85rem;
+    border: 1px solid #ebdfbd;
+    border-radius: .65rem;
+    background: #fff;
 }
 
 .etiqueta_detalle_tarjeta {
-    font-size: 0.7vw;
+    color: var(--novedades-secundario);
+    font-size: .9rem;
     font-weight: 700;
 }
 
 .valor_detalle_tarjeta {
-    font-size: 0.8vw;
+    margin: 0;
+    font-size: 1rem;
+    white-space: pre-wrap;
 }
 
-/* TITULO 12 MENSAJE DE LISTADO VACIO */
+/* TITULO 8 LISTADO VACIO */
 .lista_novedades_vacia {
-    padding: 2vh 1vw;
-    border: 0.1vw solid #e8e9eb;
-    border-radius: 0.7vw;
-    color: #686d73;
-    font-size: 0.9vw;
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 1px dashed #cabf9e;
+    border-radius: .85rem;
+    background: #fbfaf7;
+    color: var(--novedades-secundario);
     text-align: center;
 }
 
-@media (max-width: 1441px) {
-    .pagina_novedades {
-        width: 94%;
-    }
-}
-
-@media (max-width: 1440px) {
-    /*sin estilo media query*/
-}
-
-@media (max-width: 1200px) {
-    .encabezado_novedades h1 {
-        font-size: 2.5vw;
-    }
-}
-
-@media (max-width: 992px) {
-    .pagina_novedades {
-        width: 96%;
-    }
-
-    .titulo_tarjeta_novedad {
-        font-size: 2vw;
-    }
-
-    .descripcion_tarjeta_novedad,
-    .valor_detalle_tarjeta {
-        font-size: 1.4vw;
-    }
-}
-
-@media (max-width: 768px) {
+/* TITULO 9 AJUSTES PARA MOVILES */
+@media (max-width: 700px) {
     .encabezado_tarjeta_novedad {
-        grid-template-columns: minmax(0, 1fr) 20%;
+        grid-template-columns: minmax(0, 1fr);
     }
+
+    .autor_tarjeta_novedad {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        justify-items: start;
+        gap: .1rem .75rem;
+        text-align: left;
+    }
+
+    .icono_autor_tarjeta_novedad {
+        grid-row: span 2;
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .fecha_hora_tarjeta_novedad { justify-content: flex-start; }
 
     .detalles_tarjeta_novedad {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .etiqueta_detalle_tarjeta {
-        font-size: 1.6vw;
-    }
-}
-
-@media (max-width: 414px) {
-    .pagina_novedades {
-        width: 100%;
-        padding: 3vw;
-    }
-
-    .encabezado_novedades {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .encabezado_novedades h1 {
-        font-size: 5vw;
-    }
-
-    .volver_bitacora,
-    .estado_lista_novedades,
-    .lista_novedades_vacia {
-        font-size: 3vw;
-    }
-
-    .encabezado_tarjeta_novedad {
-        grid-template-columns: minmax(0, 1fr) 22%;
-    }
-
-    .titulo_tarjeta_novedad {
-        font-size: 3.4vw;
-    }
-
-    .descripcion_tarjeta_novedad,
-    .valor_detalle_tarjeta {
-        font-size: 2.7vw;
-    }
-
-    .autor_tarjeta_novedad,
-    .fecha_hora_tarjeta_novedad {
-        font-size: 2.4vw;
-    }
-
-    .icono_autor_tarjeta_novedad {
-        width: 9vw;
-    }
-
-    .etiqueta_detalle_tarjeta {
-        font-size: 2.3vw;
-    }
-}
-
-@media (max-width: 390px) {
-    /*sin estilo media query*/
 }
 
 @media (max-width: 360px) {
-    /*sin estilo media query*/
+    .detalles_tarjeta_novedad { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* TITULO 10 ANIMACION Y PREFERENCIA DE MOVIMIENTO */
+@keyframes entrada_tarjeta_novedad {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta_novedad { animation: none; }
+
+    .volver_bitacora, .actualizar_novedades {
+        transition: none;
+    }
 }
