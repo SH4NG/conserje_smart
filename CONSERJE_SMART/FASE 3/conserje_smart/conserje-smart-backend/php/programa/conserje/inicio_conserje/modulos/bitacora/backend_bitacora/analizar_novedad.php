@@ -80,6 +80,21 @@ if (
     responderAnalisis(false, 'La configuración del servicio de análisis no es válida.', 500);
 }
 
+$destinosN8n = [[
+    'nombre' => 'principal',
+    'url' => trim($urlWebhookN8n),
+    'token' => getenv('N8N_BITACORA_WEBHOOK_TOKEN')
+]];
+
+$urlWebhookN8nSecundario = getenv('N8N_BITACORA_WEBHOOK_URL_SECUNDARIO');
+if ($urlWebhookN8nSecundario !== false && trim($urlWebhookN8nSecundario) !== '') {
+    $destinosN8n[] = [
+        'nombre' => 'secundario',
+        'url' => trim($urlWebhookN8nSecundario),
+        'token' => getenv('N8N_BITACORA_WEBHOOK_TOKEN_SECUNDARIO')
+    ];
+}
+
 if (!function_exists('curl_init')) {
     error_log('La extensión cURL de PHP no está habilitada.');
     responderAnalisis(false, 'El servidor no tiene habilitada la conexión requerida para el análisis.', 500);
@@ -95,36 +110,69 @@ $encabezados = [
     'Accept: application/json'
 ];
 
-// añade autenticación si el webhook de n8n está configurado para exigir un token
-$tokenWebhook = getenv('N8N_BITACORA_WEBHOOK_TOKEN');
-if ($tokenWebhook !== false && $tokenWebhook !== '') {
-    $encabezados[] = 'X-Bitacora-Webhook-Token: ' . $tokenWebhook;
+// TITULO 7 SOLICITAR ANALISIS A N8N
+// intenta el servicio principal y usa el secundario solo ante errores de disponibilidad
+$respuestaN8n = false;
+$codigoHttpN8n = 0;
+$errorCurl = '';
+$destinoN8nUsado = '';
+
+foreach ($destinosN8n as $indiceDestino => $destinoN8n) {
+    if (
+        !filter_var($destinoN8n['url'], FILTER_VALIDATE_URL) ||
+        !in_array(parse_url($destinoN8n['url'], PHP_URL_SCHEME), ['http', 'https'], true)
+    ) {
+        error_log('La URL del webhook n8n ' . $destinoN8n['nombre'] . ' no es válida.');
+        responderAnalisis(false, 'La configuración del servicio de análisis no es válida.', 500);
+    }
+
+    $encabezadosDestino = $encabezados;
+    $tokenWebhook = $destinoN8n['token'];
+    if ($tokenWebhook !== false && $tokenWebhook !== '') {
+        $encabezadosDestino[] = 'X-Bitacora-Webhook-Token: ' . $tokenWebhook;
+    }
+
+    // mantiene la solicitud abierta mientras Ollama genera la respuesta
+    $curl = curl_init($destinoN8n['url']);
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $cuerpoN8n,
+        CURLOPT_HTTPHEADER => $encabezadosDestino,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 120
+    ]);
+
+    $respuestaN8n = curl_exec($curl);
+    $errorCurl = curl_error($curl);
+    $codigoHttpN8n = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    curl_close($curl);
+    $destinoN8nUsado = $destinoN8n['nombre'];
+
+    $falloDisponibilidad = $respuestaN8n === false ||
+        $codigoHttpN8n === 408 ||
+        $codigoHttpN8n === 429 ||
+        $codigoHttpN8n >= 500;
+
+    if ($falloDisponibilidad && isset($destinosN8n[$indiceDestino + 1])) {
+        error_log(
+            'El servicio n8n ' . $destinoN8n['nombre'] .
+            ' no está disponible; se intentará el servicio secundario.' .
+            ($respuestaN8n === false ? ' ' . $errorCurl : ' HTTP ' . $codigoHttpN8n . '.')
+        );
+        continue;
+    }
+
+    break;
 }
 
-// TITULO 7 SOLICITAR ANALISIS A N8N
-// mantiene la solicitud abierta mientras Ollama genera la respuesta
-$curl = curl_init($urlWebhookN8n);
-curl_setopt_array($curl, [
-    CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => $cuerpoN8n,
-    CURLOPT_HTTPHEADER => $encabezados,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT => 120
-]);
-
-$respuestaN8n = curl_exec($curl);
-$errorCurl = curl_error($curl);
-$codigoHttpN8n = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
-curl_close($curl);
-
 if ($respuestaN8n === false) {
-    error_log('No se pudo conectar con n8n: ' . $errorCurl);
+    error_log('No se pudo conectar con n8n ' . $destinoN8nUsado . ': ' . $errorCurl);
     responderAnalisis(false, 'No se pudo conectar con el servicio de análisis.', 502);
 }
 
 if ($codigoHttpN8n < 200 || $codigoHttpN8n >= 300) {
-    error_log('n8n respondió con el código HTTP ' . $codigoHttpN8n . '.');
+    error_log('n8n ' . $destinoN8nUsado . ' respondió con el código HTTP ' . $codigoHttpN8n . '.');
     responderAnalisis(false, 'El servicio de análisis rechazó la solicitud.', 502);
 }
 
