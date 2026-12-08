@@ -40,10 +40,7 @@ $versionParallaxPortada = filemtime($raizFrontendPortada . '/js/pagina_inicio/pa
         <?php include __DIR__ . '/inicio/inicio.php'; ?>
     </main>
 
-    <!-- TITULO PIE PAGINA PORTADA -->
-    <footer class="pie_pagina_portada">
-        <?php include __DIR__ . '/pie_pagina/pie_pagina.php'; ?>
-    </footer>
+
 
     <!-- TITULO ANIMACIONES PORTADA -->
     <script defer src="/conserje_smart/conserje-smart-frontend/js/pagina_inicio/scroll_animaciones.js?v=<?= $versionScrollPortada; ?>"></script>
