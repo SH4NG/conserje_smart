@@ -150,6 +150,7 @@ foreach ($destinosN8n as $indiceDestino => $destinoN8n) {
     $destinoN8nUsado = $destinoN8n['nombre'];
 
     $falloDisponibilidad = $respuestaN8n === false ||
+        $codigoHttpN8n === 404 ||
         $codigoHttpN8n === 408 ||
         $codigoHttpN8n === 429 ||
         $codigoHttpN8n >= 500;
